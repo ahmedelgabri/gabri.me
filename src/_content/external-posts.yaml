@@ -1,3 +1,12 @@
+angular-removal:
+  title:
+    'How Miro got rid of a 12-year-old Angular.js legacy in 30 working days'
+  date: 2026-11-23
+  url: https://miro.com/articles/engineering/how-miro-got-rid-of-angular-in-thirty-working-days/
+  source: Miro Engineering
+  excerpt:
+    Removing a framework that nobody wanted but everything depended on is as
+    much a story about organizations as about code.
 pr-radar:
   title: 'PR Radar: three lessons from building AI-assisted code review'
   date: 2026-11-08
