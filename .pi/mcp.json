@@ -1,0 +1,9 @@
+{
+	"mcpServers": {
+		"cloudflare": {
+			"exposure": "codemode",
+			"description": "Cloudflare MCP",
+			"url": "https://mcp.cloudflare.com/mcp"
+		}
+	}
+}
