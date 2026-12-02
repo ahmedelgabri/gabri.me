@@ -114,7 +114,8 @@ inside MDX:
   - `/sitemap.xml` - Sitemap generation
   - `/og/[slug].png` - Per-post OpenGraph card generation (satori + resvg)
   - `/card` - Terminal card endpoint
-  - `/llms.txt` - LLM manifest endpoint
+  - `/llms.txt` - LLM manifest: the homepage index followed by every post in
+    full (`/index.md` is the index alone)
   - `/robots.txt` - Robots file
 
 - **Layout**: `src/layouts/Layout.astro` is the site's only layout. It carries
