@@ -5,6 +5,8 @@ import {z} from 'astro/zod'
 const postSchema = z.object({
 	title: z.string(),
 	date: z.coerce.date(),
+	/* Set by hand, or by .nvim.lua on save, when a post is actually revised */
+	updated: z.coerce.date().optional(),
 	published: z.boolean().default(true),
 	tags: z.array(z.string()).default([]),
 	excerpt: z.string().optional(),

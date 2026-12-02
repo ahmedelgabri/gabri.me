@@ -177,6 +177,9 @@ Comprehensive metadata configured in the layout's `<head>`:
 - Apple Web App configuration
 - Fediverse creator verification
 - Dynamic metadata per blog post
+- JSON-LD from `src/lib/structuredData.ts`, passed to the layout's `jsonLd`
+  prop: a Person/Organization/WebSite graph on the homepage and a
+  `BlogPosting` on each post
 
 ## Static Site Generation
 
@@ -209,7 +212,10 @@ To add new blog posts:
 1. Create folder in `src/_content/blog/{slug}/`
 2. Create `post.mdx` inside the folder
 3. Add YAML frontmatter: `title`, `date`, optional `published` (default true),
-   `tags` (default []), `excerpt` (falls back to a generated one)
+   `tags` (default []), `excerpt` (falls back to a generated one), `updated`
+   (date of the last real revision; feeds `dateModified`, sitemap `lastmod` and
+   `article:modified_time`). `.nvim.lua` stamps `updated` on save in Neovim
+   (needs `exrc` and `:trust`)
 4. Write content in MDX format (supports JSX/React components)
 
 ## Deployment

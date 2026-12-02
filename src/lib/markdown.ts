@@ -6,6 +6,7 @@ import type {BlogIndexItem, Project, TalkItem} from './content'
 interface MarkdownPost {
 	title: string
 	date: Date
+	updated?: Date
 	tags: string[]
 	body: string
 	slug: string
@@ -95,8 +96,13 @@ export function generateBlogPostMarkdown(
 		`# ${post.title}`,
 		'',
 		`Published: ${format(post.date, 'yyyy-MM-dd')}`,
-		`Canonical: ${canonicalUrl}`,
 	]
+
+	if (post.updated) {
+		metadata.push(`Updated: ${format(post.updated, 'yyyy-MM-dd')}`)
+	}
+
+	metadata.push(`Canonical: ${canonicalUrl}`)
 
 	if (post.tags.length > 0) {
 		metadata.push(`Tags: ${post.tags.join(', ')}`)

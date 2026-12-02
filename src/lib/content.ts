@@ -7,6 +7,8 @@ export {generateExcerpt}
 export interface PostMetadata {
 	title: string
 	date: string
+	/** ISO date of the last real revision, when the post has one */
+	updated?: string
 	published: boolean
 	tags: string[]
 	excerpt: string
@@ -66,6 +68,7 @@ function entryToPostMetadata(
 	return {
 		title: entry.data.title,
 		date: date.toISOString(),
+		updated: entry.data.updated?.toISOString(),
 		published: entry.data.published,
 		tags: entry.data.tags,
 		excerpt,

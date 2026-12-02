@@ -69,6 +69,24 @@ describe('generateBlogPostMarkdown', () => {
 		expect(markdown).toContain('Tags: astro, markdown')
 		expect(markdown).toContain('\n\nPost body.\n')
 	})
+
+	it('lists the revision date only when the post has one', () => {
+		const post = {
+			title: 'A post',
+			date: new Date('2026-08-24T12:00:00Z'),
+			tags: [],
+			body: 'Post body.',
+			slug: 'a-post',
+		}
+
+		expect(generateBlogPostMarkdown(post)).not.toContain('Updated:')
+		expect(
+			generateBlogPostMarkdown({
+				...post,
+				updated: new Date('2026-12-02T12:00:00Z'),
+			}),
+		).toContain('Published: 2026-08-24\nUpdated: 2026-12-02\nCanonical:')
+	})
 })
 
 describe('generateHomepageMarkdown', () => {

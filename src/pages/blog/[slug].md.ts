@@ -24,6 +24,7 @@ export const GET: APIRoute = async ({params}) => {
 		{
 			title: entry.data.title,
 			date: entry.data.date,
+			updated: entry.data.updated,
 			tags: entry.data.tags,
 			body: entry.body,
 			slug: slug!,
