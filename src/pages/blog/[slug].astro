@@ -9,6 +9,7 @@ import {
 	generateExcerpt,
 } from '../../lib/content'
 import siteMeta from '../../config/siteMeta'
+import {blogPosting} from '../../lib/structuredData'
 import Layout from '../../layouts/Layout.astro'
 import Arch from '../../components/Arch.astro'
 import StarDivider from '../../components/StarDivider.astro'
@@ -24,7 +25,7 @@ if (!entry || !entry.data.published) {
 	return Astro.redirect('/404')
 }
 
-const {title, date, tags} = entry.data
+const {title, date, updated, tags} = entry.data
 const excerpt = entry.data.excerpt || generateExcerpt(entry.body)
 const formattedDate = format(date, 'yyyy-MM-dd')
 const postUrl = `${siteMeta.siteUrl}/blog/${slug}`
@@ -45,6 +46,15 @@ const older =
 	index >= 0 && index < posts.length - 1 ? posts[index + 1] : null
 
 const {Content} = await render(entry)
+
+const jsonLd = blogPosting({
+	title,
+	description: excerpt,
+	slug: slug!,
+	date,
+	updated,
+	tags,
+})
 ---
 
 <Layout
@@ -54,7 +64,9 @@ const {Content} = await render(entry)
 	ogType="article"
 	slug={slug}
 	publishedTime={date}
+	modifiedTime={updated}
 	markdownUrl={`/blog/${slug}.md`}
+	jsonLd={jsonLd}
 >
 	<article class="zj-article">
 		<header class="zj-article-header">

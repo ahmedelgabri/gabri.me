@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
 
 	const posts: SitemapEntry[] = allPosts.map((post) => ({
 		url: `${config.siteUrl}/blog/${post.slug}`,
-		lastmod: post.date,
+		lastmod: post.updated ?? post.date,
 		changefreq: 'weekly',
 		priority: 0.9,
 	}))

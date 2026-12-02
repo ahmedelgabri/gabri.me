@@ -6,6 +6,7 @@ import NightSky from '../components/NightSky.astro'
 import Observatory from '../components/Observatory.astro'
 import Pencil from '../components/Pencil.astro'
 import Star from '../components/Star.astro'
+import {serializeJsonLd, type JsonLd} from '../lib/structuredData'
 /* Astro emits a component's own <style> after its imports, so the base sheet
  * keeps its place at the end of the cascade only by being imported last */
 import '../styles/reset.css'
@@ -18,8 +19,10 @@ interface Props {
 	ogType?: 'website' | 'article'
 	slug?: string
 	publishedTime?: Date
+	modifiedTime?: Date
 	hero?: boolean
 	markdownUrl?: string
+	jsonLd?: JsonLd
 }
 
 const {
@@ -29,8 +32,10 @@ const {
 	ogType = 'website',
 	slug,
 	publishedTime,
+	modifiedTime,
 	hero = false,
 	markdownUrl,
+	jsonLd,
 } = Astro.props
 
 const {author, siteUrl, social, twitterId} = siteMeta
@@ -109,6 +114,12 @@ const year = new Date().getFullYear()
 				content={publishedTime.toISOString()}
 			/>
 		)}
+		{ogType === 'article' && modifiedTime && (
+			<meta
+				property="article:modified_time"
+				content={modifiedTime.toISOString()}
+			/>
+		)}
 		{ogType === 'article' && <meta property="article:author" content={author} />}
 
 		<!-- Twitter -->
@@ -146,6 +157,10 @@ const year = new Date().getFullYear()
 
 		<!-- Social links -->
 		{Object.entries(social).map(([, {url}]) => <link href={url} rel="me" />)}
+
+		{jsonLd && (
+			<script is:inline type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
+		)}
 
 		<script is:inline>
 			/* Runs before paint so the ivory/indigo swap never flashes */

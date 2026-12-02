@@ -1,19 +1,26 @@
 ---
 import {getBlogIndex, getProjects, getTalks} from '../lib/content'
+import avatar from '../assets/avatar.jpg'
 import siteMeta from '../config/siteMeta'
 import Layout from '../layouts/Layout.astro'
 import Star from '../components/Star.astro'
 import StarDivider from '../components/StarDivider.astro'
 import {role, summary} from '../lib/homepage'
+import {homepageGraph} from '../lib/structuredData'
 
 const {social} = siteMeta
 
 const posts = await getBlogIndex()
 const talks = await getTalks()
 const projects = await getProjects()
+
+const jsonLd = homepageGraph({
+	avatarUrl: new URL(avatar.src, siteMeta.siteUrl).href,
+	logoUrl: `${siteMeta.siteUrl}/img/logo.png`,
+})
 ---
 
-<Layout hero markdownUrl="/index.md">
+<Layout hero markdownUrl="/index.md" jsonLd={jsonLd}>
 	<section class="zj-section" aria-label="About">
 		<p class="zj-lead">{summary}</p>
 		<p class="zj-lead">

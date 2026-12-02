@@ -6,6 +6,7 @@ import type {BlogIndexItem, Project, TalkItem} from './content'
 interface MarkdownPost {
 	title: string
 	date: Date
+	updated?: Date
 	tags: string[]
 	body: string
 	slug: string
@@ -86,23 +87,110 @@ export function mdxBodyToMarkdown(
 	return output.join('\n').trim()
 }
 
+function postMetadata(post: MarkdownPost): string[] {
+	const lines = [`Published: ${format(post.date, 'yyyy-MM-dd')}`]
+
+	if (post.updated) {
+		lines.push(`Updated: ${format(post.updated, 'yyyy-MM-dd')}`)
+	}
+
+	lines.push(`Canonical: ${siteMeta.siteUrl}/blog/${post.slug}`)
+
+	if (post.tags.length > 0) {
+		lines.push(`Tags: ${post.tags.join(', ')}`)
+	}
+
+	return lines
+}
+
 export function generateBlogPostMarkdown(
 	post: MarkdownPost,
 	options?: MarkdownBodyOptions,
 ): string {
-	const canonicalUrl = `${siteMeta.siteUrl}/blog/${post.slug}`
-	const metadata = [
+	return [
 		`# ${post.title}`,
 		'',
-		`Published: ${format(post.date, 'yyyy-MM-dd')}`,
-		`Canonical: ${canonicalUrl}`,
-	]
+		...postMetadata(post),
+		'',
+		mdxBodyToMarkdown(post.body, options),
+		'',
+	].join('\n')
+}
 
-	if (post.tags.length > 0) {
-		metadata.push(`Tags: ${post.tags.join(', ')}`)
+const atxHeading = /^(#{1,6})(?=\s)/
+
+/**
+ * Moves every ATX heading outside code fences so the shallowest one lands on
+ * `level`, keeping their relative depth; nothing goes deeper than `######`.
+ */
+export function rebaseHeadings(markdown: string, level: number): string {
+	const lines = markdown.split('\n')
+	const inFence: boolean[] = []
+	let fence: string | null = null
+
+	for (const line of lines) {
+		const marker = line.match(fencePattern)?.[1]
+		if (marker && !fence) {
+			fence = marker[0]
+			inFence.push(true)
+		} else if (marker && marker[0] === fence) {
+			fence = null
+			inFence.push(true)
+		} else {
+			inFence.push(fence !== null)
+		}
 	}
 
-	return [...metadata, '', mdxBodyToMarkdown(post.body, options), ''].join('\n')
+	const depths = lines
+		.filter((line, index) => !inFence[index])
+		.map((line) => line.match(atxHeading)?.[1].length)
+		.filter((depth): depth is number => depth !== undefined)
+
+	if (depths.length === 0) {
+		return markdown
+	}
+
+	const shift = level - Math.min(...depths)
+
+	return lines
+		.map((line, index) =>
+			inFence[index]
+				? line
+				: line.replace(atxHeading, (hashes) =>
+						'#'.repeat(Math.min(6, Math.max(1, hashes.length + shift))),
+					),
+		)
+		.join('\n')
+}
+
+export interface LlmsPost extends MarkdownPost, MarkdownBodyOptions {}
+
+/**
+ * The homepage, then every post in full: each post is one `##` section and
+ * its own headings start at `###`, so the file keeps a single outline.
+ */
+export function generateLlmsTxt(homepage: string, posts: LlmsPost[]): string {
+	const {siteUrl} = siteMeta
+	const sections = posts.map((post) =>
+		[
+			`## ${post.title}`,
+			'',
+			...postMetadata(post),
+			'',
+			rebaseHeadings(mdxBodyToMarkdown(post.body, post), 3),
+		].join('\n'),
+	)
+
+	return [
+		homepage.trimEnd(),
+		'',
+		'## Full posts',
+		'',
+		`Every post on this site in full, newest first. Each is also at ${siteUrl}/blog/{slug}.md, and the index alone is at ${siteUrl}/index.md.`,
+		'',
+		sections.join('\n\n'),
+		'',
+	].join('\n')
 }
 
 export function generateHomepageMarkdown(

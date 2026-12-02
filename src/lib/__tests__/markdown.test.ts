@@ -2,7 +2,9 @@ import {describe, expect, it} from 'vitest'
 import {
 	generateBlogPostMarkdown,
 	generateHomepageMarkdown,
+	generateLlmsTxt,
 	mdxBodyToMarkdown,
+	rebaseHeadings,
 } from '../markdown'
 
 describe('mdxBodyToMarkdown', () => {
@@ -69,6 +71,24 @@ describe('generateBlogPostMarkdown', () => {
 		expect(markdown).toContain('Tags: astro, markdown')
 		expect(markdown).toContain('\n\nPost body.\n')
 	})
+
+	it('lists the revision date only when the post has one', () => {
+		const post = {
+			title: 'A post',
+			date: new Date('2026-08-24T12:00:00Z'),
+			tags: [],
+			body: 'Post body.',
+			slug: 'a-post',
+		}
+
+		expect(generateBlogPostMarkdown(post)).not.toContain('Updated:')
+		expect(
+			generateBlogPostMarkdown({
+				...post,
+				updated: new Date('2026-12-02T12:00:00Z'),
+			}),
+		).toContain('Published: 2026-08-24\nUpdated: 2026-12-02\nCanonical:')
+	})
 })
 
 describe('generateHomepageMarkdown', () => {
@@ -101,5 +121,66 @@ describe('generateHomepageMarkdown', () => {
 				'- 2026-11-08: [External post](https://example.com/external-post) (Example)',
 			].join('\n'),
 		)
+	})
+})
+
+describe('rebaseHeadings', () => {
+	it('moves the shallowest heading to the level and keeps relative depth', () => {
+		expect(rebaseHeadings('# One\n\n## Two\n\nText', 3)).toBe(
+			'### One\n\n#### Two\n\nText',
+		)
+		expect(rebaseHeadings('## One\n\n### Two', 3)).toBe('### One\n\n#### Two')
+	})
+
+	it('leaves comments inside code fences alone', () => {
+		const markdown = '## Setup\n\n```sh\n# install\nmake\n```'
+
+		expect(rebaseHeadings(markdown, 3)).toBe(
+			'### Setup\n\n```sh\n# install\nmake\n```',
+		)
+	})
+
+	it('ignores hashes that are not headings and caps the depth at six', () => {
+		expect(rebaseHeadings('#hashtag\n\n# One\n\n###### Six', 3)).toBe(
+			'#hashtag\n\n### One\n\n###### Six',
+		)
+	})
+})
+
+describe('generateLlmsTxt', () => {
+	const llms = generateLlmsTxt('# Ahmed El Gabri\n\n> Summary\n', [
+		{
+			title: 'Newer',
+			date: new Date('2026-11-23T00:00:00Z'),
+			updated: new Date('2026-12-02T00:00:00Z'),
+			tags: [],
+			body: "import X from 'x'\n\n## Intro\n\nBody.",
+			slug: 'newer',
+		},
+		{
+			title: 'Older',
+			date: new Date('2026-02-04T00:00:00Z'),
+			tags: ['git'],
+			body: '# Heading\n\nOlder body.',
+			slug: 'older',
+		},
+	])
+
+	it('starts with the homepage so the spec header stays first', () => {
+		expect(
+			llms.startsWith('# Ahmed El Gabri\n\n> Summary\n\n## Full posts'),
+		).toBe(true)
+		expect(llms).toContain('https://gabri.me/index.md')
+	})
+
+	it('gives each post one section with its metadata and full body', () => {
+		expect(llms).toContain(
+			'## Newer\n\nPublished: 2026-11-23\nUpdated: 2026-12-02\nCanonical: https://gabri.me/blog/newer\n\n### Intro\n\nBody.',
+		)
+		expect(llms).toContain(
+			'## Older\n\nPublished: 2026-02-04\nCanonical: https://gabri.me/blog/older\nTags: git\n\n### Heading\n\nOlder body.',
+		)
+		expect(llms).not.toContain('import X')
+		expect(llms.indexOf('## Newer')).toBeLessThan(llms.indexOf('## Older'))
 	})
 })
