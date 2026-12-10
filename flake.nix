@@ -28,6 +28,7 @@
               actionlint
               pnpm
               astro-language-server
+              cf
             ];
             shellHook = "";
           };
