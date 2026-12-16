@@ -1,0 +1,88 @@
+---
+title: "I built my own calendar app, it's called MyCal and it's open source"
+date: 2026-12-20
+published: false
+tags: [mycal, calendars, macos, open_source, productivity]
+---
+
+> TLDR: I built a macOS calendar app called MyCal. You can [try it here](https://ahmedelgabri.github.io/MyCal/).
+
+## How I use my calendar
+
+My calendar is a very important part of my daily life. It's where I organize my days, weeks, and months and make sure that I perform my family and work duties.
+
+I generally forget things very easily and I struggled with this for a bit until I found a workflow that works for me. And it's fully based on my calendar.
+
+So a calendar app is a very critical application for me, especially on the desktop because that's where I do most of my planning. On my phone I just need to see the events but I hardly manage my calendar from there. The basic features I look for in a calendar app are (I think) simple:
+
+- Fast & responsive.
+- Looks nice, but is also functional.
+- Supports multiple accounts: Google, iCloud, and others.
+- I can block events on other calendars.
+- And of course, timely notifications.
+
+## Why I built one
+
+Let's address the obvious question: why? And to answer this I need to take you through my journey with calendar apps.
+
+### Sunrise
+
+The first serious calendar app I used was [Sunrise](https://en.wikipedia.org/wiki/Sunrise_Calendar). Those who remember it will remember how revolutionary it was at the time. You could connect 3rd-party apps to it and see them as part of your agenda. Apps like (for those who remember) Wunderlist, Foursquare, GitHub, Evernote, and more... It also supported multiple accounts, Gmail, Outlook, etc... and it had a great UI and UX.
+
+It was so good that Microsoft bought it and was supposed to integrate it into Outlook Mobile.
+
+### Outlook Mobile
+
+So obviously many of us moved over, hoping to continue using that nice application. And we waited and waited and waited for some of the features we already had in Sunrise to make it into Outlook Mobile. It took ages, not to mention there was no plan for a desktop app.
+
+Also, I was using the whole application just for the calendar, while I was using [Mailbox](<https://en.wikipedia.org/wiki/Mailbox_(application)>) as my mail client. So I was not really happy with that setup.
+
+I lost my patience waiting, so I started looking for alternatives... it took a while.
+
+### Jumping around
+
+For years I didn't like any of the calendar apps on the market and I definitely didn't like the stock Calendar.app. So I tried a lot of them, and I think I stayed with [Fantastical](https://flexibits.com/fantastical) for a while. It was great, but then they switched to a subscription model. I couldn't justify paying a subscription for the features I wanted, which were like 1 or 2 out of the 10 or so I'd be paying for. So I started to look around... again.
+
+### Cron
+
+Then [Cron](https://www.cron.com/) came along. The moment I used it, I remembered Sunrise right away. It felt the same. It was free, available on desktop and mobile and had great UI/UX.
+
+And I think this was the first time I came across the idea of blocking events on other calendars. I was already doing this, manually. Overall, it felt complete for me.
+
+Then Notion bought Cron. So what did I do? I shopped again for a new calendar app.
+
+### Trying a lot of apps
+
+I don't remember all the names, but I think I tried like 20 calendars during this time. I remember nerding out about calendars with [Łukasz Sągol](https://www.linkedin.com/in/lukaszsagol/) on Slack. Did I find the one? Did I try this latest one? Morgen, Amie, Routine, you name it...
+
+### Rise Calendar
+
+At nearly the same time there was a new calendar app on the rise (_pun intended_) called [Rise](https://x.com/risecal), which was similar to Cron/Sunrise in terms of features. The folks behind it were Dutch and I'd met one of them years ago, [Rick Pastoor](https://x.com/rickpastoor). So I was intrigued and decided to give it a go. I really liked it! And I started to send them feedback on Twitter/X. This is when I started to talk to [Willem](https://x.com/wspruijt) and [Emiel](https://x.com/emieljanson) and sent them a lot of feedback. And they were really, really open to listening to all my random ideas and feedback.
+
+Then Rise had to [shut down](https://www.risecalendar.com/), which I understood from a business perspective, but I was sad. And I started the cycle again...
+
+### Notion Calendar
+
+So I went back to the closest thing, Notion Calendar. And for years it worked great. I thought I was finally going to settle.
+
+Then in early November a Notion Calendar update blocked me from using the desktop app unless I logged in with Notion. But I don't use Notion and I don't want to create a Notion account. I'm already logged in with my email accounts, why do I need to do this?
+
+As an engineer, and knowing it's Electron, I knew how I could bypass this, but I was done.
+
+## MyCal
+
+Since we are now in the age of AI and the cost of building is low, how hard can it be to throw tokens at the problem and build my own so I never have to migrate again?
+
+A couple of hours later, I had a POC pulling my calendar information from my Google account. Then I was determined to build it.
+
+And at some point I decided I didn't want to manage a server. So I kept MyCal local and left Google and iCloud as the source of truth. The tricky part with Google is actually creating the [Google Cloud project](https://github.com/ahmedelgabri/MyCal/blob/main/docs/GOOGLE.md).
+
+But I'm building this for myself so I didn't care much about that. I started to show it to some of my colleagues and surprisingly, around 10 people asked to try it. So I gave them access to the private repo to try it and provide feedback.
+
+Their feedback was phenomenal, especially the feedback from [Catalin Ciubotaru](https://www.linkedin.com/in/catalinciubotaru/) and [Mauricio Wolff](https://www.linkedin.com/in/mauriciowolff/).
+
+So, today I'm open sourcing [MyCal](https://github.com/ahmedelgabri/MyCal) so others can use it. I'm mainly building this for myself. If you have an idea for a feature, open an issue first. I'll decide if I want to add it or not. Only invited collaborators can open pull requests.
+
+Otherwise, I'm more than happy if you want to fork it and create your own.
+
+But that doesn't mean I'm not curious to hear feedback! So please give it a try and let me know what you think.
