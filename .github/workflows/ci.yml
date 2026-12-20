@@ -37,13 +37,8 @@ jobs:
       - name: Resolve deploy context
         id: context
         env:
-          IS_PRODUCTION:
-            ${{ github.event_name == 'push' && github.ref == 'refs/heads/main'
-            && github.repository == 'ahmedelgabri/gabri.me' }}
-          IS_PREVIEW:
-            ${{ github.event_name == 'pull_request' &&
-            github.event.pull_request.head.repo.full_name == github.repository
-            }}
+          IS_PRODUCTION: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'ahmedelgabri/gabri.me' }}
+          IS_PREVIEW: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
           {
             echo "is-production=${IS_PRODUCTION}"
@@ -68,9 +63,7 @@ jobs:
           # not report traffic. Layout.astro guards on truthiness, so an empty
           # value emits no GA4 markup at all. The measurement ID is public, so it
           # lives in a repository variable rather than a secret.
-          GA4_TRACKING_ID:
-            ${{ steps.context.outputs.is-production == 'true' &&
-            vars.GA4_TRACKING_ID || '' }}
+          GA4_TRACKING_ID: ${{ steps.context.outputs.is-production == 'true' && vars.GA4_TRACKING_ID || '' }}
         run: pnpm build
 
       - name: Deploy to Cloudflare Workers
@@ -126,9 +119,7 @@ jobs:
           echo "url=${url}" >> "$GITHUB_OUTPUT"
 
       - name: Comment preview URL on the pull request
-        if:
-          steps.context.outputs.is-preview == 'true' &&
-          steps.preview.outputs.url != ''
+        if: steps.context.outputs.is-preview == 'true' && steps.preview.outputs.url != ''
         uses: actions/github-script@v7
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.url }}

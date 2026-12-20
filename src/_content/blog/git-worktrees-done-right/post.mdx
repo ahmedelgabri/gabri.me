@@ -7,23 +7,15 @@ tags: [git, unix, worktrees, productivity]
 
 > Part 2: [Introducing git-wt: Worktrees Simplified](/blog/git-wt)
 
-Picture this: You're knee-deep in a gnarly refactor. Tests are finally passing.
-You're in the zone. Then Slack pings. "Critical bug in production. Can you take
-a look?"
+Picture this: You're knee-deep in a gnarly refactor. Tests are finally passing. You're in the zone. Then Slack pings. "Critical bug in production. Can you take a look?"
 
-You sigh. `git stash`. Switch branches. Fix the bug. Switch back.
-`git stash pop`. Merge conflict. Your mental model of the refactor? Gone. The
-next 20 minutes are spent just remembering where you were.
+You sigh. `git stash`. Switch branches. Fix the bug. Switch back. `git stash pop`. Merge conflict. Your mental model of the refactor? Gone. The next 20 minutes are spent just remembering where you were.
 
 Sound familiar?
 
-I've been using git worktrees for years to avoid exactly this. Before AI agents
-made them trendy. Before most developers had heard of them. And people keep
-asking me how I manage them - because the native `git worktree` command, while
-powerful, is clunky for daily use.
+I've been using git worktrees for years to avoid exactly this. Before AI agents made them trendy. Before most developers had heard of them. And people keep asking me how I manage them - because the native `git worktree` command, while powerful, is clunky for daily use.
 
-This post shares a pattern that changed how I work with git worktrees: the bare
-repo pattern.
+This post shares a pattern that changed how I work with git worktrees: the bare repo pattern.
 
 ## The Context Switch Tax
 
@@ -44,17 +36,13 @@ The naive fix? Clone the repo multiple times.
 └── my-repo-review/    # for PR reviews
 ```
 
-It works. But now you have three copies of the entire git history. Fetch in one?
-The others are stale. Five clones of a 2GB repo = 10GB of disk space for the
-same codebase.
+It works. But now you have three copies of the entire git history. Fetch in one? The others are stale. Five clones of a 2GB repo = 10GB of disk space for the same codebase.
 
 There's a better way.
 
 ## Git Worktrees: Multiple Checkouts, One Repository
 
-Worktrees have been in Git since 2015 (version 2.5). They let you check out
-multiple branches simultaneously in different directories - while sharing all
-the underlying git data.
+Worktrees have been in Git since 2015 (version 2.5). They let you check out multiple branches simultaneously in different directories - while sharing all the underlying git data.
 
 One `.git` folder. Multiple working directories. Fetch once, updates everywhere.
 
@@ -91,14 +79,11 @@ Notice that `../`? That's where things get messy.
 └── ...20 more directories
 ```
 
-After a few months, you can't tell worktrees from clones at a glance. You forget
-what's linked to what.
+After a few months, you can't tell worktrees from clones at a glance. You forget what's linked to what.
 
 ### Remote tracking is manual and forgettable
 
-When you create a worktree from a remote branch, git creates a local branch but
-doesn't automatically set up tracking. You have to remember to do it yourself
-every single time:
+When you create a worktree from a remote branch, git creates a local branch but doesn't automatically set up tracking. You have to remember to do it yourself every single time:
 
 ```bash
 git worktree add ../feature origin/feature
@@ -108,8 +93,7 @@ git push # "fatal: no upstream configured"
 git branch --set-upstream-to=origin/feature
 ```
 
-Miss this step and your first push fails. Do it enough times and you start
-resenting the whole workflow.
+Miss this step and your first push fails. Do it enough times and you start resenting the whole workflow.
 
 ### Branches pile up like dirty dishes
 
@@ -122,15 +106,13 @@ git branch
 #   experiment <-- ???
 ```
 
-You remove the worktree. The branch stays. Multiply by six months of work.
-`git branch` scrolls for pages.
+You remove the worktree. The branch stays. Multiply by six months of work. `git branch` scrolls for pages.
 
 ## The Bare Repo Pattern: Everything Changes
 
 Here's the trick that makes worktrees actually pleasant to use.
 
-Instead of cloning normally and creating worktrees outside, you create a _bare_
-clone and put worktrees _inside_ it.
+Instead of cloning normally and creating worktrees outside, you create a _bare_ clone and put worktrees _inside_ it.
 
 ```
 my-project/
@@ -140,17 +122,13 @@ my-project/
 └── feature/          # worktree: feature branch
 ```
 
-Everything for `my-project` lives in one folder. `ls` and you see your branches.
-Delete the folder? Everything's gone - no orphans.
+Everything for `my-project` lives in one folder. `ls` and you see your branches. Delete the folder? Everything's gone - no orphans.
 
 ### What's a bare repo?
 
-When you clone normally, you get a `.git/` folder plus working files. A bare
-clone is _just_ the `.git/` contents - the database of commits and branches
-without any checked-out files.
+When you clone normally, you get a `.git/` folder plus working files. A bare clone is _just_ the `.git/` contents - the database of commits and branches without any checked-out files.
 
-Servers use bare repos. You can't "work" in one - there's nothing to edit. But
-you can create worktrees from it.
+Servers use bare repos. You can't "work" in one - there's nothing to edit. But you can create worktrees from it.
 
 ### Setting it up manually
 
@@ -174,8 +152,7 @@ git worktree add main main
 git worktree add feature origin/feature
 ```
 
-The `.git` file (not folder) is the clever bit. It tells git "the real repo data
-is over there in `.bare`". Now you can create worktrees as subdirectories.
+The `.git` file (not folder) is the clever bit. It tells git "the real repo data is over there in `.bare`". Now you can create worktrees as subdirectories.
 
 That's 10+ commands to remember. Worth scripting if you do it often.
 
@@ -183,9 +160,7 @@ That's 10+ commands to remember. Worth scripting if you do it often.
 
 Here's where worktrees become essential rather than just nice-to-have.
 
-AI coding agents - Claude Code, Cursor, Copilot - work best with isolation. They
-can touch dozens of files in one session. You don't want that happening in your
-active work branch.
+AI coding agents - Claude Code, Cursor, Copilot - work best with isolation. They can touch dozens of files in one session. You don't want that happening in your active work branch.
 
 Worktrees give you:
 
@@ -195,11 +170,7 @@ Worktrees give you:
 - **Easy review**: `git diff main...agent-branch`
 - **Quick rollback**: Just delete the worktree
 
-Both
-[Anthropic](https://www.anthropic.com/engineering/claude-code-best-practices#c-use-git-worktrees)
-and
-[Cursor](https://cursor.com/blog/agent-best-practices#native-worktree-support)
-officially recommend this pattern.
+Both [Anthropic](https://www.anthropic.com/engineering/claude-code-best-practices#c-use-git-worktrees) and [Cursor](https://cursor.com/blog/agent-best-practices#native-worktree-support) officially recommend this pattern.
 
 ### The agent workflow
 
@@ -237,8 +208,7 @@ Three agents running simultaneously. Each isolated. Review at your leisure.
 
 ## The Hidden Superpower: Project-Level Customization
 
-The bare repo pattern unlocks something else: a place for YOUR stuff that
-doesn't touch the repo.
+The bare repo pattern unlocks something else: a place for YOUR stuff that doesn't touch the repo.
 
 ### Agent configs outside version control
 
@@ -251,8 +221,7 @@ doesn't touch the repo.
 └── feature/
 ```
 
-The `.claude/` folder sits at the project root, outside any worktree. Shared
-across all your branches. Not in git history. Fully yours.
+The `.claude/` folder sits at the project root, outside any worktree. Shared across all your branches. Not in git history. Fully yours.
 
 ### Local dev environment
 
@@ -266,9 +235,7 @@ across all your branches. Not in git history. Fully yours.
 └── feature/
 ```
 
-I don't install runtimes globally. Each project is self-contained via
-`flake.nix` and `direnv`. But not everyone on the team uses these tools - so I
-keep them at the workspace root, outside the repo.
+I don't install runtimes globally. Each project is self-contained via `flake.nix` and `direnv`. But not everyone on the team uses these tools - so I keep them at the workspace root, outside the repo.
 
 ### One-off scripts
 
@@ -280,43 +247,33 @@ keep them at the workspace root, outside the repo.
 └── feature/
 ```
 
-A dedicated junk drawer that doesn't pollute the repo. Remember - it's just
-folders.
+A dedicated junk drawer that doesn't pollute the repo. Remember - it's just folders.
 
 ## Patterns That Work
 
-**Keep `main/` pristine.** Never work directly in it. It's your clean reference
-for diffing and branching.
+**Keep `main/` pristine.** Never work directly in it. It's your clean reference for diffing and branching.
 
 **Name worktrees after branches.** Directory = branch = no confusion.
 
-**One tmux window per worktree.** Name windows after branches. Context is
-visual.
+**One tmux window per worktree.** Name windows after branches. Context is visual.
 
-**Use `.bare/info/exclude` for local ignores (if needed).** With this structure:
-`echo myfile >> ../.bare/info/exclude`.
+**Use `.bare/info/exclude` for local ignores (if needed).** With this structure: `echo myfile >> ../.bare/info/exclude`.
 
-**Keep 2-3 worktrees active.** Each is a full checkout (shared git objects, but
-real files). Don't go overboard.
+**Keep 2-3 worktrees active.** Each is a full checkout (shared git objects, but real files). Don't go overboard.
 
 ## Rough Edges
 
-Worktrees aren't new, but tooling support varies. Some IDEs handle them well.
-Some scripts assume single-clone structure. You might need workarounds.
+Worktrees aren't new, but tooling support varies. Some IDEs handle them well. Some scripts assume single-clone structure. You might need workarounds.
 
-That's the tradeoff: you're ahead of mainstream adoption. If more people use
-worktrees, tooling improves faster.
+That's the tradeoff: you're ahead of mainstream adoption. If more people use worktrees, tooling improves faster.
 
 ## Try It
 
 Pick one repo. Set up the bare pattern. Work like this for a week.
 
-The mental overhead of "I need to save my context before switching" just
-vanishes. You stop paying the context switch tax. Your branches become
-directories you can see.
+The mental overhead of "I need to save my context before switching" just vanishes. You stop paying the context switch tax. Your branches become directories you can see.
 
-And when an AI agent needs to refactor half your codebase? You'll be glad
-everything is isolated.
+And when an AI agent needs to refactor half your codebase? You'll be glad everything is isolated.
 
 ---
 

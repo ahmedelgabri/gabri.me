@@ -14,33 +14,23 @@ import dark from '../../../assets/logo-dark.svg'
 	<Image class="zj-only-dark" src={dark} alt="Logo" />
 </center>
 
-In my [previous post](/blog/git-worktrees-done-right), I explained why the bare
-repo pattern makes git worktrees actually pleasant to use. But setting it up
-manually requires 10+ commands. And the day-to-day friction - upstream tracking,
-orphaned branches, missing fetches - adds up.
+In my [previous post](/blog/git-worktrees-done-right), I explained why the bare repo pattern makes git worktrees actually pleasant to use. But setting it up manually requires 10+ commands. And the day-to-day friction - upstream tracking, orphaned branches, missing fetches - adds up.
 
-So I built [`git-wt`](https://github.com/ahmedelgabri/git-wt) to handle the
-tedious parts.
+So I built [`git-wt`](https://github.com/ahmedelgabri/git-wt) to handle the tedious parts.
 
-> **How custom git commands work:** Any executable named `git-<cmd>` in your
-> `$PATH` becomes `git cmd`. Git's own commands work this way - run
-> `ls $(git --exec-path)` to see them all.
+> **How custom git commands work:** Any executable named `git-<cmd>` in your `$PATH` becomes `git cmd`. Git's own commands work this way - run `ls $(git --exec-path)` to see them all.
 
 ## The Problem with Native Worktrees
 
 Even with the bare repo pattern, native `git worktree` has friction:
 
-**No upstream tracking.** Create a worktree from `origin/feature`, your first
-push fails with "no upstream configured." Every single time.
+**No upstream tracking.** Create a worktree from `origin/feature`, your first push fails with "no upstream configured." Every single time.
 
-**Orphaned branches.** Remove a worktree, the local branch stays. Six months
-later, `git branch` scrolls for pages.
+**Orphaned branches.** Remove a worktree, the local branch stays. Six months later, `git branch` scrolls for pages.
 
-**Manual fetching.** Forget to fetch before creating a worktree? You're working
-with stale refs.
+**Manual fetching.** Forget to fetch before creating a worktree? You're working with stale refs.
 
-**Setup dance.** Want the bare repo structure? Memorize 10 commands or dig
-through notes.
+**Setup dance.** Want the bare repo structure? Memorize 10 commands or dig through notes.
 
 ## What git-wt Does
 
@@ -54,8 +44,7 @@ through notes.
 | `update`  | Fetches everything, fast-forwards default branch   |
 | `switch`  | Interactive picker (fzf) to jump between worktrees |
 
-Everything else passes through to `git worktree` - `list`, `prune`, `lock` all
-work.
+Everything else passes through to `git worktree` - `list`, `prune`, `lock` all work.
 
 ## Clone with Structure
 
@@ -63,8 +52,7 @@ work.
 git wt clone https://github.com/user/repo.git
 ```
 
-That's it. Three things in your folder: `.bare/`, `.git`, and a `main/`
-worktree. Compare to the 10 manual commands from the previous post.
+That's it. Three things in your folder: `.bare/`, `.git`, and a `main/` worktree. Compare to the 10 manual commands from the previous post.
 
 The result:
 
@@ -81,9 +69,7 @@ my-project/
 git wt add
 ```
 
-Fetches first. Shows branches in [fzf](https://github.com/junegunn/fzf) with a
-commit preview pane. Pick the branch, worktree created, upstream configured.
-Done.
+Fetches first. Shows branches in [fzf](https://github.com/junegunn/fzf) with a commit preview pane. Pick the branch, worktree created, upstream configured. Done.
 
 ## Add a Worktree (Direct Mode)
 
@@ -108,15 +94,11 @@ Removes the worktree directory AND deletes the local branch. No more orphans.
 git wt destroy old-experiment
 ```
 
-Removes worktree, local branch, AND remote branch. Shows you exactly what will
-be deleted. Requires typing the branch name to confirm - no accidental
-destruction.
+Removes worktree, local branch, AND remote branch. Shows you exactly what will be deleted. Requires typing the branch name to confirm - no accidental destruction.
 
 ## Migrate Existing Repos
 
-> ⚠️ **Experimental**: This command restructures your repository. It has worked
-> on repos I've tested, but as a destructive action, proceed with caution until
-> more users have validated it.
+> ⚠️ **Experimental**: This command restructures your repository. It has worked on repos I've tested, but as a destructive action, proceed with caution until more users have validated it.
 
 Already have a repo cloned the normal way?
 
@@ -125,8 +107,7 @@ cd my-repo
 git wt migrate
 ```
 
-Converts your existing clone to the bare structure. Preserves all your branches,
-stashes, and history. Your current working directory becomes a worktree.
+Converts your existing clone to the bare structure. Preserves all your branches, stashes, and history. Your current working directory becomes a worktree.
 
 ## Update Everything
 
@@ -134,8 +115,7 @@ stashes, and history. Your current working directory becomes a worktree.
 git wt update
 ```
 
-Fetches all remotes, fast-forwards the default branch (main/master) if possible.
-Run this periodically to keep your worktrees current.
+Fetches all remotes, fast-forwards the default branch (main/master) if possible. Run this periodically to keep your worktrees current.
 
 ## Switch Between Worktrees
 
@@ -143,8 +123,7 @@ Run this periodically to keep your worktrees current.
 git wt switch
 ```
 
-Interactive fzf picker showing all worktrees. Select one and it prints the path.
-Pair with `cd $(git wt switch)` or bind to a shell function.
+Interactive fzf picker showing all worktrees. Select one and it prints the path. Pair with `cd $(git wt switch)` or bind to a shell function.
 
 you can add this to your `.bashrc` or `.zshrc`:
 
@@ -157,8 +136,7 @@ wt() {
 }
 ```
 
-Now `wt` gives you an interactive picker that drops you into the selected
-worktree.
+Now `wt` gives you an interactive picker that drops you into the selected worktree.
 
 ## Installation
 
@@ -187,13 +165,11 @@ Then use `inputs.git-wt.packages.${system}.default`.
 
 ### Manual
 
-Copy the `git-wt` script somewhere in your `$PATH`. It's a single bash file with
-no dependencies beyond git and standard unix tools (fzf for interactive mode).
+Copy the `git-wt` script somewhere in your `$PATH`. It's a single bash file with no dependencies beyond git and standard unix tools (fzf for interactive mode).
 
 ## Shell Completion
 
-Includes completions for zsh, bash, and fish. (_installed automatically with
-Homebrew and Nix_)
+Includes completions for zsh, bash, and fish. (_installed automatically with Homebrew and Nix_)
 
 ## Why a Wrapper?
 
@@ -202,11 +178,9 @@ The bare repo pattern is powerful but has sharp edges. `git-wt` smooths them:
 - **Correct setup by default**: `clone` and `migrate` handle all the config
 - **Upstream tracking**: `add` sets it up automatically
 - **Clean deletion**: `remove` and `destroy` prevent orphans
-- **Discoverability**: Commands match mental model ("add a worktree", not "add a
-  worktree and also set upstream and also remember to fetch first")
+- **Discoverability**: Commands match mental model ("add a worktree", not "add a worktree and also set upstream and also remember to fetch first")
 
-The goal is making worktrees feel as natural as `git checkout` - but with full
-isolation.
+The goal is making worktrees feel as natural as `git checkout` - but with full isolation.
 
 ## [Try It](https://github.com/ahmedelgabri/git-wt)
 
@@ -227,5 +201,4 @@ Work like this for a week. The friction disappears.
 **Links:**
 
 - [git-wt on GitHub](https://github.com/ahmedelgabri/git-wt)
-- [Git Worktrees Done Right](/blog/git-worktrees-done-right) - the bare repo
-  pattern explained
+- [Git Worktrees Done Right](/blog/git-worktrees-done-right) - the bare repo pattern explained
