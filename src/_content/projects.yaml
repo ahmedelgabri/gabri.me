@@ -7,11 +7,15 @@ ccpeek:
   order: 2
   url: https://github.com/ahmedelgabri/ccpeek
   description: Explore your Claude Code history, locally.
-tmux-agent-panel:
+MyCal:
   order: 3
+  url: https://github.com/ahmedelgabri/MyCal
+  description: A local macOS app. Supporting Google and iCloud.
+tmux-agent-panel:
+  order: 4
   url: https://github.com/ahmedelgabri/tmux-agent-panel
   description: tap — agent-aware tmux pane picker with live Claude Code/Codex/pi status.
 pele-cli:
-  order: 4
+  order: 5
   url: https://github.com/ahmedelgabri/pele-cli
   description: 'Command-line interface for Pele: validate Mermaid diagrams and render them to themeable SVG.'
