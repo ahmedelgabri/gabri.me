@@ -9,5 +9,5 @@
 	"proseWrap": "never",
 	"endOfLine": "lf",
 	"printWidth": 80,
-	"ignorePatterns": ["**/*.md"],
+	"ignorePatterns": ["**/*.md", "src/_content/tweets/*.json"],
 }

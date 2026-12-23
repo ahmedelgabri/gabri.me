@@ -212,7 +212,11 @@ The first pass was reviewed and reworked:
   a `mask-image` over `background-color: var(--zj-text-muted)`, so one shape
   serves both themes — muted ink on ivory, muted parchment on indigo — in the
   site chrome and in rendered post bodies alike. Internal links never get one,
-  and the mark is suppressed on image-only links and inside embedded tweets.
+  and the mark is suppressed on image-only links and on an embedded tweet's
+  author, X logo and video.
+- **Tweets are margin notes.** The author and date hang to the left of a
+  hairline that starts at the X logo, and the text runs beside it as part of the
+  post. On a phone the author moves above the text.
 - **Dark mode is switchable** from the corner of the carpet page. What began as
   a two-glyph toggle is now the observatory: the control carries tonight's real
   moon by night and the page's own rosette by day, and opens a plate that

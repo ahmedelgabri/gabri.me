@@ -151,7 +151,14 @@ inside MDX:
     rendered MDX so the design can flag them
   - `YouTube` - React component passed to MDX as a component override
 
-  Tweets are embedded by importing `astro-tweet` directly in the MDX file.
+  - `Tweet` - Passed to MDX the same way: `<Tweet id="..." />`, alone on its
+    line, renders the tweet saved in `src/_content/tweets/<id>.json`.
+    `src/lib/tweetLoader.ts` fetches a missing one from X's oEmbed endpoint
+    during `pnpm dev`, `pnpm build` or `pnpm type-check`; commit the file it
+    writes. CI never fetches, so there a missing tweet fails the build. oEmbed
+    has no photos or videos: put the image beside the JSON file, list it under
+    `media` with `src` and `alt` (`"video": true` for a still that links to X),
+    and delete the `pic.twitter.com` link from `text`
 
 - **Configuration** (src/config/):
   - `siteMeta.ts` - Site metadata, social links, author info

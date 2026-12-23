@@ -1,6 +1,7 @@
 import {defineCollection} from 'astro:content'
 import {file, glob} from 'astro/loaders'
 import {z} from 'astro/zod'
+import {tweetLoader} from './lib/tweetLoader'
 
 const postSchema = z.object({
 	title: z.string(),
@@ -53,4 +54,41 @@ const projects = defineCollection({
 	}),
 })
 
-export const collections = {blog, weeklyLinks, externalPosts, talks, projects}
+const tweets = defineCollection({
+	loader: tweetLoader(),
+	schema: ({image}) =>
+		z.object({
+			url: z.url(),
+			name: z.string(),
+			handle: z.string(),
+			date: z.coerce.date(),
+			lang: z.string(),
+			dir: z.enum(['ltr', 'rtl']),
+			text: z.array(
+				z.array(
+					z.union([z.string(), z.object({text: z.string(), url: z.url()})]),
+				),
+			),
+			/* Added by hand: X's oEmbed answer carries no photos or videos. A video
+			 * is saved as a still that links to the tweet. */
+			media: z
+				.array(
+					z.object({
+						src: image(),
+						alt: z.string(),
+						video: z.boolean().default(false),
+					}),
+				)
+				.max(4)
+				.default([]),
+		}),
+})
+
+export const collections = {
+	blog,
+	weeklyLinks,
+	externalPosts,
+	talks,
+	projects,
+	tweets,
+}

@@ -917,27 +917,6 @@ a[target='_blank']::after {
 	height: 100%;
 }
 
-.zj-prose [class*='tweet'] {
-	max-width: min(100%, 32rem);
-	margin-inline: auto;
-}
-
-/* The embedded card ships its own link colours; stop the design from repainting them */
-.zj-prose [class*='tweet'] a {
-	color: inherit;
-	text-decoration: none;
-	background-image: none;
-	padding-bottom: 0;
-}
-
-.zj-prose [class*='tweet'] a:hover {
-	text-decoration: underline;
-}
-
-.zj-prose [class*='tweet'] a[target='_blank']::after {
-	content: none;
-}
-
 .zj-prose code {
 	font-family: var(--z-font-mono);
 	font-size: 0.86em;

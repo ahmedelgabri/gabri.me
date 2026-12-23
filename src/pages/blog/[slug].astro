@@ -14,6 +14,7 @@ import Layout from '../../layouts/Layout.astro'
 import Arch from '../../components/Arch.astro'
 import StarDivider from '../../components/StarDivider.astro'
 import ProseLink from '../../components/ProseLink.astro'
+import Tweet from '../../components/Tweet.astro'
 import YouTube from '../../components/YouTube'
 
 export const getStaticPaths = getBlogStaticPaths
@@ -84,7 +85,7 @@ const jsonLd = blogPosting({
 		</header>
 
 		<div class="zj-prose">
-			<Content components={{YouTube, a: ProseLink}} />
+			<Content components={{YouTube, Tweet, a: ProseLink}} />
 		</div>
 
 		<StarDivider />
