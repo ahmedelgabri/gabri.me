@@ -6,7 +6,6 @@ import {shikiOptions} from './markdown.config'
 
 import compressor from 'astro-compressor'
 
-import frontendistahtmlMinify from '@frontendista/astro-html-minify'
 import {getCard} from 'ahmedelgabri'
 
 /*
@@ -43,7 +42,7 @@ function cardData() {
 export default defineConfig({
 	site: 'https://gabri.me',
 	trailingSlash: 'never',
-	integrations: [react(), mdx(), compressor(), frontendistahtmlMinify()],
+	integrations: [react(), mdx(), compressor()],
 
 	markdown: {
 		shikiConfig: shikiOptions,

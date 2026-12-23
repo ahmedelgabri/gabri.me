@@ -24,7 +24,6 @@
 		"@astrojs/cloudflare": "14.4.11",
 		"@astrojs/mdx": "^8.2.0",
 		"@astrojs/react": "^7.1.10",
-		"@frontendista/astro-html-minify": "^2.0.0",
 		"@resvg/resvg-js": "^2.6.2",
 		"@types/lodash.truncate": "4.4.9",
 		"@types/node": "26.6.12",
