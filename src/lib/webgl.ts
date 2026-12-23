@@ -47,14 +47,14 @@ function probe(): boolean {
 	}
 }
 
-let pending: Promise<typeof import('three')> | null = null
+let pending: Promise<typeof import('./three')> | null = null
 
 /*
  * Two layers can decide to wake in the same frame; sharing the promise means
  * they share one module evaluation rather than each awaiting their own.
  */
-export function loadThree(): Promise<typeof import('three')> {
-	pending ??= import('three')
+export function loadThree(): Promise<typeof import('./three')> {
+	pending ??= import('./three')
 	return pending
 }
 
