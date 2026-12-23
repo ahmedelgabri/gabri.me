@@ -1,6 +1,7 @@
 import astro from './astro-entry.mjs'
 import {
 	acceptsMarkdown,
+	canonicalPathFor,
 	htmlPathFor,
 	markdownPathFor,
 } from './content-negotiation.mjs'
@@ -49,7 +50,17 @@ async function fetchMarkdownAsset(request, env, markdownPath, htmlPath) {
 
 export default {
 	async fetch(request, env, context) {
-		const {pathname} = new URL(request.url)
+		const url = new URL(request.url)
+		const {pathname} = url
+		const canonicalPath = canonicalPathFor(pathname)
+
+		// The adapter follows the assets' own redirect inside the Worker, so
+		// without this the page is served at both addresses.
+		if (canonicalPath) {
+			url.pathname = canonicalPath
+			return Response.redirect(url, 301)
+		}
+
 		const directHtmlPath = htmlPathFor(pathname)
 
 		if (directHtmlPath) {

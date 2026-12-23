@@ -66,3 +66,8 @@ export function htmlPathFor(pathname) {
 	const match = pathname.match(/^\/blog\/([^/]+)\.md$/)
 	return match ? `/blog/${match[1]}` : null
 }
+
+export function canonicalPathFor(pathname) {
+	const canonical = pathname.replace(/(?:\/index(?:\.html)?)?\/?$/, '')
+	return canonical && canonical !== pathname ? canonical : null
+}

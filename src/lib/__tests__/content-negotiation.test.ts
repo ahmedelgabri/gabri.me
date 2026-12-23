@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import {
 	acceptsMarkdown,
+	canonicalPathFor,
 	markdownPathFor,
 } from '../../../scripts/content-negotiation.mjs'
 
@@ -31,5 +32,26 @@ describe('markdownPathFor', () => {
 		expect(markdownPathFor('/blog/example/')).toBeNull()
 		expect(markdownPathFor('/blog/example.md')).toBeNull()
 		expect(markdownPathFor('/feed.xml')).toBeNull()
+	})
+})
+
+describe('canonicalPathFor', () => {
+	it.each([
+		'/blog/example/',
+		'/blog/example/index',
+		'/blog/example/index.html',
+		'/blog/example/index/',
+	])('maps %s to the post without the suffix', (pathname) => {
+		expect(canonicalPathFor(pathname)).toBe('/blog/example')
+	})
+
+	it.each([
+		'/',
+		'/index.md',
+		'/blog/example',
+		'/blog/example.md',
+		'/blog/my-index',
+	])('leaves %s alone', (pathname) => {
+		expect(canonicalPathFor(pathname)).toBeNull()
 	})
 })
