@@ -16,15 +16,20 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
 
-      - name: Setup Node.js
+      # Node and pnpm come from the flake, so CI cannot drift from the dev shell.
+      - name: Add the flake's Node.js and pnpm to PATH
+        # Named explicitly for its pipefail: a Nix failure must fail the step.
+        shell: bash
+        run: nix develop .#ci --command which node pnpm | xargs -n1 dirname >> "$GITHUB_PATH"
+
+      # No node-version on purpose: this only caches the pnpm store and leaves
+      # the flake's Node.js in place.
+      - name: Cache the pnpm store
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
           cache: 'pnpm'
 
       - name: Install dependencies

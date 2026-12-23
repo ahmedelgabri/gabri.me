@@ -24,6 +24,9 @@ The development environment includes:
 - pnpm (package manager)
 - actionlint (GitHub Actions linter)
 
+CI takes Node.js and pnpm from the same flake (`devShells.ci`), so change their
+versions there and nowhere else.
+
 ## Package Management
 
 **CRITICAL**: This project uses `pnpm`, NOT `npm` or `yarn`. Always use `pnpm`
@@ -63,12 +66,31 @@ pnpm test:run
 # Run linter (oxlint with type-aware rules)
 pnpm lint
 
-# Type check
+# Type check (.astro, .ts and .tsx; there is no separate tsc pass)
 pnpm type-check
 
 # Format code (oxfmt)
 pnpm format
 ```
+
+### Feedback Loop
+
+After each edit, run the fast checks (each finishes in about a second):
+
+```bash
+pnpm lint                      # lint and type errors in .ts/.tsx
+pnpm exec vitest run <file>    # the tests nearest the change
+```
+
+Before finishing, run all of these; each exits non-zero on failure:
+
+```bash
+pnpm test:run && pnpm lint && pnpm format --check && pnpm type-check && pnpm build
+```
+
+Only `pnpm type-check` covers `.astro` files, so run it after editing one. Tests
+run in Node by default; a file that needs a DOM starts with
+`// @vitest-environment happy-dom`.
 
 ### Git Commands
 
@@ -268,6 +290,6 @@ static assets serves. `astro.config.ts` is the only place they are declared.
 ## Code Style
 
 - Formatting via `oxfmt` (Rust-based formatter)
-- Linting via `oxlint` with type-aware rules and tsgolint plugin
+- Linting via `oxlint` with type-aware rules, run on `tsrs`
 - TypeScript strict mode enforced
 - Format code before committing

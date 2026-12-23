@@ -3,9 +3,10 @@ packages: []
 minimumReleaseAgeExclude:
   - ahmedelgabri
 
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: false
 
 patchedDependencies:
   astro-tweet@0.0.6: patches/astro-tweet@0.0.6.patch
