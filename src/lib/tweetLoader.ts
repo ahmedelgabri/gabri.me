@@ -3,7 +3,7 @@ import {glob as findFiles, readFile, writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {glob, type Loader, type LoaderContext} from 'astro/loaders'
-import {parseOEmbed, tweetTag, type OEmbed} from './tweet'
+import {findTweetIds, parseOEmbed, type OEmbed} from './tweet'
 
 async function fetchTweet(id: string) {
 	const url = new URL('https://publish.x.com/oembed')
@@ -25,11 +25,8 @@ async function saveMissingTweets(
 	logger: LoaderContext['logger'],
 ) {
 	const body = await readFile(post, 'utf-8')
-	const ids = body
-		.split('\n')
-		.flatMap((line) => line.match(tweetTag)?.[1] ?? [])
 
-	for (const id of ids) {
+	for (const id of findTweetIds(body)) {
 		const file = join(directory, `${id}.json`)
 		if (existsSync(file)) {
 			continue

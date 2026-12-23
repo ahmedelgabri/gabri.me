@@ -1,5 +1,6 @@
+import {existsSync, globSync, readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
-import {parseOEmbed} from '../tweet'
+import {findTweetIds, parseOEmbed} from '../tweet'
 
 /* Both are real answers from https://publish.x.com/oembed */
 const withLinks = {
@@ -55,5 +56,21 @@ describe('parseOEmbed', () => {
 		expect(() => parseOEmbed({...withLinks, html: '<div></div>'})).toThrow(
 			'X changed its oEmbed markup',
 		)
+	})
+})
+
+describe('posts', () => {
+	/* Drafts too: the build only reaches the tweets of published posts */
+	it('embed only tweets that are saved', () => {
+		const posts = globSync('src/_content/**/post.mdx')
+		const missing = posts.flatMap((post) =>
+			findTweetIds(readFileSync(post, 'utf-8'))
+				.map((id) => `src/_content/tweets/${id}.json`)
+				.filter((file) => !existsSync(file))
+				.map((file) => `${post} needs ${file}`),
+		)
+
+		expect(posts).not.toEqual([])
+		expect(missing, 'Run `pnpm dev` and commit the saved tweets').toEqual([])
 	})
 })

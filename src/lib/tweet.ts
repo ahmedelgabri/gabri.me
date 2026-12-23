@@ -3,6 +3,10 @@ import type {ImageMetadata} from 'astro'
 /** The tag posts embed a tweet with, alone on its line. */
 export const tweetTag = /^\s*<Tweet\s+id=["'](\d+)["']\s*\/>\s*$/
 
+export function findTweetIds(body: string): string[] {
+	return body.split('\n').flatMap((line) => line.match(tweetTag)?.[1] ?? [])
+}
+
 export type TweetRun = string | {text: string; url: string}
 
 /** What `src/_content/tweets/<id>.json` holds, before `media` is added by hand. */
