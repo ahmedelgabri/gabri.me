@@ -97,7 +97,7 @@ Third paragraph.`
 title: Complex Post
 ---
 
-import {Tweet} from 'astro-tweet'
+import {Chart} from './Chart.astro'
 
 # Introduction
 

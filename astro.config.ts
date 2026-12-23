@@ -66,10 +66,7 @@ export default defineConfig({
 		optimizeDeps: {
 			include: [
 				'astro/assets/services/noop',
-				// astro-tweet imports date-fns v2's CommonJS entry from an Astro file.
-				'astro-tweet > date-fns/format/index.js',
-				// Otherwise found only as pages render, each reloading the Worker.
-				'astro-tweet',
+				// Otherwise found only as pages render, reloading the Worker.
 				'astro/app/manifest',
 			],
 		},
