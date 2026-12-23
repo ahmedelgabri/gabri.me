@@ -28,7 +28,10 @@ export function sitemapUrls(xml) {
 }
 
 export async function submitSitemap(
-	buildDirectory = new URL('../dist/client/', import.meta.url),
+	buildDirectory = new URL(
+		'../.cloudflare/output/v1/workers/default/assets/',
+		import.meta.url,
+	),
 ) {
 	const keyLocation = `${siteUrl}/${key}.txt`
 	if (

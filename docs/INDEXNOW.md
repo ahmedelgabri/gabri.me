@@ -4,7 +4,7 @@
 
 After a successful production deployment, `.github/workflows/ci.yml` runs the live end-to-end test. This invokes `scripts/indexnow.mjs` with the production build and the real IndexNow API. Pull requests, forks, and branch builds do not submit URLs.
 
-The script checks `dist/client/81d6a71347c14e5b9f422d09b02d625b.txt`, reads `dist/client/sitemap.xml`, validates that every URL belongs to the production origin, and submits all unique URLs to `https://api.indexnow.org/indexnow` in batches of at most 10,000. It uses `fast-xml-parser` to read XML and decode escaped URLs. HTTP 200 means received; HTTP 202 means key validation is pending. Neither guarantees indexing. Missing build files, a mismatched key, an invalid sitemap, or rejected submissions fail the command and CI step. Only the IndexNow POST uses the network, with a 30-second timeout per request. IndexNow still fetches the public key URL to verify ownership.
+The script checks `.cloudflare/output/v1/workers/default/assets/81d6a71347c14e5b9f422d09b02d625b.txt`, reads `.cloudflare/output/v1/workers/default/assets/sitemap.xml`, validates that every URL belongs to the production origin, and submits all unique URLs to `https://api.indexnow.org/indexnow` in batches of at most 10,000. It uses `fast-xml-parser` to read XML and decode escaped URLs. HTTP 200 means received; HTTP 202 means key validation is pending. Neither guarantees indexing. Missing build files, a mismatched key, an invalid sitemap, or rejected submissions fail the command and CI step. Only the IndexNow POST uses the network, with a 30-second timeout per request. IndexNow still fetches the public key URL to verify ownership.
 
 This deliberately resubmits the whole sitemap on each production deployment. Deleted URLs are absent from the sitemap and are not submitted.
 
@@ -30,7 +30,7 @@ To rotate the key, replace the public file and update `key` in `scripts/indexnow
 
 Cloudflare Bot Fight Mode challenged the GitHub runner when it fetched the public sitemap, causing a 403 after a successful deployment. Submission reads the files from the deployed build instead of testing whether the runner can pass the site's bot protection. There are no live-site reads or fallback fetches, and no Cloudflare security settings need to change.
 
-Manual runs require `pnpm build` and deployment of that same build first. CI already retains `dist/client` from its build step. Unit and integration tests use temporary files and mock only the IndexNow API. The opt-in end-to-end test uses the actual production build and real API without mocks.
+Manual runs require `pnpm build` and deployment of that same build first. CI already retains `.cloudflare/output/v1/workers/default/assets` from its build step. Unit and integration tests use temporary files and mock only the IndexNow API. The opt-in end-to-end test uses the actual production build and real API without mocks.
 
 ## Verification during implementation
 

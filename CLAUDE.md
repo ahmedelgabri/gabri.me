@@ -224,7 +224,7 @@ All blog posts are statically generated at build time:
 
 - `astro.config.ts` - Astro configuration with MDX and React integrations
 - `markdown.config.ts` - Shared Markdown/Shiki configuration
-- `wrangler.jsonc` - Cloudflare Worker configuration
+- `cloudflare.config.ts` - Cloudflare Worker configuration
 - `src/layouts/Layout.astro` - The site's layout and head
 - `src/styles/global.css` - The design's base stylesheet
 - `src/styles/reset.css` - The preflight reset the design is written against
@@ -250,31 +250,34 @@ To add new blog posts:
 
 ## Deployment
 
-Deployed to **Cloudflare Workers** via `@astrojs/cloudflare`. `wrangler.jsonc`
-holds the Worker configuration; `pnpm build` writes the prerendered site to
-`dist/client`, the Worker to `dist/server`, and a resolved `wrangler.json`
-beside it that `wrangler` picks up through `.wrangler/deploy/config.json`.
+Deployed to **Cloudflare Workers** via `@astrojs/cloudflare` and Cloudflare's
+CLI, `cf`. `cloudflare.config.ts` holds the Worker configuration; `pnpm build`
+writes to `.cloudflare/output/v1/workers/default`, the prerendered site in
+`assets` and the Worker in `bundle`.
 
-- `assets.html_handling` is `drop-trailing-slash`, the Workers equivalent of
+- Deploy with `--prebuilt`, always: without it `cf` runs `astro build` itself and
+  skips `scripts/wrap-cloudflare-entry.mjs`, which adds Markdown negotiation and
+  the trailing-slash redirect to the Worker
+- `assets.htmlHandling` is `drop-trailing-slash`, the Workers equivalent of
   Astro's `trailingSlash: 'never'`
 - `prerenderEnvironment: 'node'` is required: `/og/[...slug].png` renders
   through `@resvg/resvg-js`, a native Node addon that cannot run in workerd
-- `wrangler.jsonc` deliberately has no `routes`/`custom_domain` yet — the zone
-  is not in Cloudflare until DNS moves
+- `domains` in `cloudflare.config.ts` is the source of truth for the custom
+  domain, gabri.me
 
 Commands:
 
 ```bash
-pnpm build            # produces dist/client + dist/server
-pnpm exec wrangler deploy                 # production
-pnpm exec wrangler versions upload        # a preview version, not live traffic
-pnpm exec wrangler deploy --dry-run       # offline config check, no auth needed
+pnpm build                                       # produces .cloudflare/output/v1
+pnpm exec cf deploy --prebuilt                   # production
+pnpm exec cf workers versions create --prebuilt  # a preview version, not live traffic
+pnpm exec cf deploy --prebuilt --dry-run         # offline config check, no auth needed
 ```
 
 CI (`.github/workflows/ci.yml`) runs tests, lint, format check, type check and
-build, then deploys `main` with `wrangler deploy` and uploads a preview version
-per pull request with
-`wrangler versions upload --preview-alias pr-<number>-<branch>`, posting the
+build, then deploys `main` with `cf deploy` and uploads a preview version per
+pull request with
+`cf workers versions create --preview-alias pr-<number>-<branch>`, posting the
 preview URL as a single sticky PR comment. Forks are excluded, since they have
 no access to the credentials.
 
@@ -291,8 +294,8 @@ Key redirects configured in astro.config.ts:
 - `/work` → `/`
 - `/blog` → `/`
 
-The adapter compiles them into `dist/client/_redirects` as 301s, which Workers
-static assets serves. `astro.config.ts` is the only place they are declared.
+The adapter compiles them into `assets/_redirects` as 301s, which Workers static
+assets serves. `astro.config.ts` is the only place they are declared.
 
 ## Code Style
 

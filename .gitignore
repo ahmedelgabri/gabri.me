@@ -86,5 +86,6 @@ public/feed.xml
 # generated content manifest
 src/lib/content-manifest.json
 
-# Wrangler's local state and generated deploy config
-.wrangler
+# Cloudflare's build output, generated types and local state
+.cloudflare/
+.wrangler/

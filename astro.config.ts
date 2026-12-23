@@ -47,7 +47,7 @@ export default defineConfig({
 	},
 
 	// The single source of truth for redirects: the Cloudflare adapter compiles
-	// these into `dist/client/_redirects`, which Workers static assets serves as
+	// these into the build's `_redirects`, which Workers static assets serves as
 	// 301s.
 	redirects: {
 		'/feed': '/feed.xml',
