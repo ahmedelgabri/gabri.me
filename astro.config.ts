@@ -4,8 +4,6 @@ import react from '@astrojs/react'
 import cloudflare from '@astrojs/cloudflare'
 import {shikiOptions} from './markdown.config'
 
-import compressor from 'astro-compressor'
-
 import {getCard} from 'ahmedelgabri'
 
 /*
@@ -42,7 +40,7 @@ function cardData() {
 export default defineConfig({
 	site: 'https://gabri.me',
 	trailingSlash: 'never',
-	integrations: [react(), mdx(), compressor()],
+	integrations: [react(), mdx()],
 
 	markdown: {
 		shikiConfig: shikiOptions,

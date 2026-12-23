@@ -142,8 +142,7 @@ turns a `filename=` or `title=` on the fence into a title bar above the block.
 Deployed to Cloudflare Workers. Pages are prerendered to static HTML at build
 time and served straight from Workers static assets; the `/card` endpoint is the
 one thing rendered on demand, in the Worker itself, through
-`@astrojs/cloudflare`. The build also minifies the HTML and precompresses
-everything to Brotli, gzip and Zstandard.
+`@astrojs/cloudflare`. Cloudflare compresses the responses.
 
 `pnpm build` writes the site to `dist/client` and the Worker to `dist/server`,
 alongside a resolved `wrangler.json` that `wrangler` picks up automatically. The
