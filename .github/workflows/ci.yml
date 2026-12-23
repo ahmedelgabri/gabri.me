@@ -76,7 +76,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: pnpm exec wrangler deploy
+        run: pnpm exec cf deploy --prebuilt
 
       - name: Submit sitemap to IndexNow
         if: steps.context.outputs.is-production == 'true'
@@ -105,10 +105,12 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          # Structured output beats scraping stdout for the preview URL.
+          # Structured output beats scraping stdout for the preview URL. cf keeps
+          # wrangler's name for this variable.
           WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.json
         run: |
-          pnpm exec wrangler versions upload \
+          pnpm exec cf workers versions create \
+            --prebuilt \
             --preview-alias "${{ steps.alias.outputs.alias }}" \
             --message "PR #${{ github.event.pull_request.number }} (${{ github.sha }})"
           url=$(node -e '

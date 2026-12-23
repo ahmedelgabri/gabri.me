@@ -41,9 +41,9 @@ This project uses Nix for environment management. Enter the development shell:
 nix develop
 ```
 
-That gives you Node, pnpm, actionlint and the Astro language server. Wrangler
-comes from pnpm (`pnpm exec wrangler`) so it stays pinned to the version CI
-deploys with.
+That gives you Node, pnpm, actionlint, the Astro language server and Cloudflare's
+CLI, `cf`. Inside this repo `cf` runs the version pinned in `package.json`, the
+one CI deploys with.
 
 ### Commands
 
@@ -144,21 +144,24 @@ time and served straight from Workers static assets; the `/card` endpoint is the
 one thing rendered on demand, in the Worker itself, through
 `@astrojs/cloudflare`. Cloudflare compresses the responses.
 
-`pnpm build` writes the site to `dist/client` and the Worker to `dist/server`,
-alongside a resolved `wrangler.json` that `wrangler` picks up automatically. The
-Worker itself is configured in `wrangler.jsonc`: `html_handling` is
-`drop-trailing-slash` so URLs behave the way Astro's `trailingSlash: 'never'`
-writes them, and the `/feed`, `/work` and `/blog` redirects declared in
-`astro.config.ts` are compiled into `dist/client/_redirects` as 301s.
+`pnpm build` writes everything to `.cloudflare/output/v1/workers/default`: the
+site to `assets` and the Worker to `bundle`. The Worker itself is configured in
+`cloudflare.config.ts`: `htmlHandling` is `drop-trailing-slash` so URLs behave
+the way Astro's `trailingSlash: 'never'` writes them, and the `/feed`, `/work`
+and `/blog` redirects declared in `astro.config.ts` are compiled into
+`assets/_redirects` as 301s.
+
+Always deploy with `--prebuilt`. Without it `cf` runs `astro build` itself and
+skips the step in `pnpm build` that adds Markdown negotiation to the Worker.
 
 ```bash
-pnpm exec wrangler deploy             # production
-pnpm exec wrangler deploy --dry-run   # offline check, no credentials needed
+pnpm exec cf deploy --prebuilt             # production
+pnpm exec cf deploy --prebuilt --dry-run   # offline check, no credentials needed
 ```
 
 CI (`.github/workflows/ci.yml`) runs the tests, linter, formatter check, type
 check and build. On `main` it deploys; on a pull request it uploads a preview
-version with `wrangler versions upload --preview-alias`, giving every branch its
+version with `cf workers versions create --preview-alias`, giving every branch its
 own URL, and keeps a single sticky comment on the PR pointing at it. Pull
 requests from forks skip both, as they have no credentials.
 
@@ -167,8 +170,7 @@ It needs two repository secrets, `CLOUDFLARE_API_TOKEN` and
 measurement ID is public, and it is only handed to the production build so that
 previews carry no analytics at all.
 
-The custom domain is not in `wrangler.jsonc` yet; it goes in once gabri.me's DNS
-moves to Cloudflare.
+The custom domain, gabri.me, is set in `cloudflare.config.ts`.
 
 ## Documentation
 
