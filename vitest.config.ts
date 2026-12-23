@@ -4,7 +4,9 @@ import path from 'node:path'
 export default defineConfig({
 	test: {
 		globals: true,
-		environment: 'happy-dom',
+		// A DOM costs more to start than most of these files take to run, so
+		// the ones that need it ask with `@vitest-environment happy-dom`.
+		environment: 'node',
 		environmentOptions: {
 			happyDOM: {
 				settings: {
@@ -19,7 +21,6 @@ export default defineConfig({
 			'**/dist/**',
 			'**/.{idea,git,cache,output,temp}/**',
 		],
-		setupFiles: ['./vitest.setup.ts'],
 	},
 	resolve: {
 		alias: {
