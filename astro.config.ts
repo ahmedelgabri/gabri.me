@@ -69,6 +69,9 @@ export default defineConfig({
 				// Otherwise found only as pages render, reloading the Worker.
 				'astro/app/manifest',
 			],
+			// Astro scans all of src/ for the Worker's dependencies, and this native
+			// addon, which only the prerendered cards use, cannot be bundled.
+			exclude: ['@resvg/resvg-js'],
 		},
 		server: {
 			watch: {
