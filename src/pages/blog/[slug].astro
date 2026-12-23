@@ -43,8 +43,7 @@ const shareUrl = `https://twitter.com/share?${shareParams.toString()}`
 const posts = (await getAllPosts()).sort(byDateDesc)
 const index = posts.findIndex((post) => post.slug === slug)
 const newer = index > 0 ? posts[index - 1] : null
-const older =
-	index >= 0 && index < posts.length - 1 ? posts[index + 1] : null
+const older = index >= 0 && index < posts.length - 1 ? posts[index + 1] : null
 
 const {Content} = await render(entry)
 
@@ -78,7 +77,8 @@ const jsonLd = blogPosting({
 				<time datetime={date.toISOString()}>{formattedDate}</time>
 				{tags.length > 0 && (
 					<span class="zj-article-tags">
-						{' · '}{tags.join(' · ')}
+						{' · '}
+						{tags.join(' · ')}
 					</span>
 				)}
 			</p>
@@ -92,9 +92,14 @@ const jsonLd = blogPosting({
 
 		<p class="zj-colophon">
 			You can{' '}
-			<a href={shareUrl} target="_blank" rel="noreferrer noopener">share this post</a>{' '}
+			<a href={shareUrl} target="_blank" rel="noreferrer noopener">
+				share this post
+			</a>{' '}
 			or reach me on{' '}
-			<a href={twitter.url} target="_blank" rel="noreferrer noopener">{twitter.display}</a>.
+			<a href={twitter.url} target="_blank" rel="noreferrer noopener">
+				{twitter.display}
+			</a>
+			.
 		</p>
 
 		<nav class="zj-article-nav" aria-label="More posts">
@@ -106,7 +111,9 @@ const jsonLd = blogPosting({
 			) : (
 				<span></span>
 			)}
-			<a class="zj-nav-index" href="/">Index</a>
+			<a class="zj-nav-index" href="/">
+				Index
+			</a>
 			{newer ? (
 				<a class="zj-nav-newer" href={`/blog/${newer.slug}`}>
 					<span class="zj-nav-label">Newer</span>

@@ -87,7 +87,8 @@
 	/* The free radius left in the lattice's holes */
 	const HOLE = CELL - R
 	/* The hole's star is {8/3} — sharper than the khatam's two squares */
-	const HOLE_INNER = (HOLE * Math.cos((3 * Math.PI) / 8)) / Math.cos(Math.PI / 4)
+	const HOLE_INNER =
+		(HOLE * Math.cos((3 * Math.PI) / 8)) / Math.cos(Math.PI / 4)
 	/* Half-width of the lozenge strap where it passes the mid-point */
 	const STRAP_WAIST = 6
 	const POINTS = 16
@@ -594,8 +595,7 @@
 					band * (0.5 + Math.cos(elapsed * WANDER[0]) * WANDER_REACH)
 
 				targetX = Math.cos(elapsed * WANDER_CROSS) < 0 ? across : width - across
-				targetY =
-					height * (0.5 + Math.sin(elapsed * WANDER[1]) * WANDER_REACH)
+				targetY = height * (0.5 + Math.sin(elapsed * WANDER[1]) * WANDER_REACH)
 			}
 
 			const close = 1 - Math.exp(-FOLLOW * delta)

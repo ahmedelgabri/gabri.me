@@ -52,11 +52,17 @@ const wiki = 'https://en.wikipedia.org/wiki'
 				<path
 					class="zj-obs-lit"
 					d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
-					data-zj-obs-glyph-lit></path>
+					data-zj-obs-glyph-lit
+				></path>
 			</svg>
 		</span>
 		<span class="zj-obs-glyph zj-obs-day" aria-hidden="true">
-			<svg class="zj-obs-rosette" viewBox="0 0 24 24" width={GLYPH} height={GLYPH}>
+			<svg
+				class="zj-obs-rosette"
+				viewBox="0 0 24 24"
+				width={GLYPH}
+				height={GLYPH}
+			>
 				<polygon points={petals}></polygon>
 				<circle cx="12" cy="12" r={glyphRing}></circle>
 			</svg>
@@ -68,11 +74,15 @@ const wiki = 'https://en.wikipedia.org/wiki'
 
 	<span class="zj-obs-caption" id="zj-obs-caption" role="tooltip">
 		<span class="zj-obs-night">
-			<span class="zj-obs-word" lang="ar" dir="rtl">هلال</span>
+			<span class="zj-obs-word" lang="ar" dir="rtl">
+				هلال
+			</span>
 			<span data-zj-obs-phase>tonight’s moon</span>
 		</span>
 		<span class="zj-obs-day">
-			<span class="zj-obs-word" lang="ar" dir="rtl">شمسة</span>
+			<span class="zj-obs-word" lang="ar" dir="rtl">
+				شمسة
+			</span>
 			<span>the sixteen-petal rosette — how it is drawn</span>
 		</span>
 	</span>
@@ -105,7 +115,9 @@ const wiki = 'https://en.wikipedia.org/wiki'
 				<p class="zj-obs-kicker">The observatory</p>
 				<h2 class="zj-obs-title" id="zj-obs-title-night">
 					Tonight’s moon
-					<span class="zj-obs-title-ar" lang="ar" dir="rtl">هلال</span>
+					<span class="zj-obs-title-ar" lang="ar" dir="rtl">
+						هلال
+					</span>
 				</h2>
 
 				<figure class="zj-obs-figure">
@@ -125,9 +137,15 @@ const wiki = 'https://en.wikipedia.org/wiki'
 								data-zj-obs-glaze
 							>
 								{/* Bright at the limb, all but gone at the terminator, where the sun grazes */}
-								<stop offset="0" stop-color="currentColor" stop-opacity="0.17"
+								<stop
+									offset="0"
+									stop-color="currentColor"
+									stop-opacity="0.17"
 								></stop>
-								<stop offset="1" stop-color="currentColor" stop-opacity="0.035"
+								<stop
+									offset="1"
+									stop-color="currentColor"
+									stop-opacity="0.035"
 								></stop>
 							</linearGradient>
 						</defs>
@@ -136,7 +154,8 @@ const wiki = 'https://en.wikipedia.org/wiki'
 							class="zj-obs-disc-rim"
 							cx={FIGURE / 2}
 							cy={FIGURE / 2}
-							r={DISC_R}></circle>
+							r={DISC_R}
+						></circle>
 						<path class="zj-obs-disc-lit" data-zj-obs-disc></path>
 					</svg>
 					<figcaption class="zj-obs-readout" data-zj-obs-readout></figcaption>
@@ -154,7 +173,9 @@ const wiki = 'https://en.wikipedia.org/wiki'
 						data-zj-obs-scrub
 					/>
 					<p class="zj-obs-ticks" aria-hidden="true">
-						<span>−15 days</span><span>tonight</span><span>+15 days</span>
+						<span>−15 days</span>
+						<span>tonight</span>
+						<span>+15 days</span>
 					</p>
 				</div>
 
@@ -173,40 +194,52 @@ const wiki = 'https://en.wikipedia.org/wiki'
 
 				<div class="zj-obs-passage">
 					<p>
-						The first thin crescent — <span lang="ar" dir="rtl">هلال</span>, the
-						hilal — is the moon a day or two out of conjunction, and it is a
-						beginning. The <a
-							href={`${wiki}/Islamic_calendar`}
-							target="_blank"
-							rel="noopener">Hijri calendar</a
-						> is lunar: twelve months of twenty-nine or thirty days, a year some eleven
-						days shorter than the solar one, so its months walk backwards through
-						the seasons. A month opens when the new crescent is seen — and the naked-eye
-						hilal is a hard object, thin and low and lost in the dusk it hangs in,
-						which is why <a
+						The first thin crescent —{' '}
+						<span lang="ar" dir="rtl">
+							هلال
+						</span>
+						, the hilal — is the moon a day or two out of conjunction, and it is
+						a beginning. The{' '}
+						<a href={`${wiki}/Islamic_calendar`} target="_blank" rel="noopener">
+							Hijri calendar
+						</a>{' '}
+						is lunar: twelve months of twenty-nine or thirty days, a year some
+						eleven days shorter than the solar one, so its months walk backwards
+						through the seasons. A month opens when the new crescent is seen —
+						and the naked-eye hilal is a hard object, thin and low and lost in
+						the dusk it hangs in, which is why{' '}
+						<a
 							href={`${wiki}/Moon_sighting_in_Islam`}
 							target="_blank"
-							rel="noopener">what counts as seeing it</a
-						> has been argued over for centuries.
+							rel="noopener"
+						>
+							what counts as seeing it
+						</a>{' '}
+						has been argued over for centuries.
 					</p>
 					<p>
-						That is one reason the <a
+						That is one reason the{' '}
+						<a
 							href={`${wiki}/Astronomy_in_the_medieval_Islamic_world`}
 							target="_blank"
-							rel="noopener">astronomers of the medieval Islamic world</a
-						> measured the moon as closely as they did. <a
-							href={`${wiki}/Al-Battani`}
-							target="_blank"
-							rel="noopener">Al-Battani</a
-						>, who spent most of his life at Raqqa and died in 929, left the earliest
-						surviving zīj — a book of astronomical tables — in the Ptolemaic tradition,
-						and tables like it could place the crescent before anyone went out to
-						look for it. The disc above is worked the same way: everything on it follows
-						from ψ, the angle between sun and moon, which fixes both <a
-							href={`${wiki}/Lunar_phase`}
-							target="_blank"
-							rel="noopener">the phase</a
-						> and the lit fraction, (1 − cos ψ) ⁄ 2.
+							rel="noopener"
+						>
+							astronomers of the medieval Islamic world
+						</a>{' '}
+						measured the moon as closely as they did.{' '}
+						<a href={`${wiki}/Al-Battani`} target="_blank" rel="noopener">
+							Al-Battani
+						</a>
+						, who spent most of his life at Raqqa and died in 929, left the
+						earliest surviving zīj — a book of astronomical tables — in the
+						Ptolemaic tradition, and tables like it could place the crescent
+						before anyone went out to look for it. The disc above is worked the
+						same way: everything on it follows from ψ, the angle between sun and
+						moon, which fixes both{' '}
+						<a href={`${wiki}/Lunar_phase`} target="_blank" rel="noopener">
+							the phase
+						</a>{' '}
+						and the lit fraction, (1 − cos ψ) ⁄ 2.
 					</p>
 				</div>
 			</section>
@@ -215,7 +248,9 @@ const wiki = 'https://en.wikipedia.org/wiki'
 				<p class="zj-obs-kicker">The observatory</p>
 				<h2 class="zj-obs-title" id="zj-obs-title-day">
 					The sixteen-petal rosette
-					<span class="zj-obs-title-ar" lang="ar" dir="rtl">شمسة</span>
+					<span class="zj-obs-title-ar" lang="ar" dir="rtl">
+						شمسة
+					</span>
 				</h2>
 
 				<figure class="zj-obs-figure">
@@ -223,7 +258,8 @@ const wiki = 'https://en.wikipedia.org/wiki'
 						class="zj-obs-construction"
 						viewBox={`0 0 ${FIGURE} ${FIGURE}`}
 						aria-hidden="true"
-						data-zj-obs-figure></svg>
+						data-zj-obs-figure
+					></svg>
 					<figcaption class="zj-obs-stage" data-zj-obs-stage>
 						{LABELS[0][1]}
 					</figcaption>
@@ -240,39 +276,47 @@ const wiki = 'https://en.wikipedia.org/wiki'
 				<div class="zj-obs-passage">
 					<p>
 						Everything here is stepped off one circle. Sixteen points around it,
-						each joined to the sixth from it; the {'{16/6}'} star polygon that follows
-						then supplies its own measurements — the petal valleys at 0.689 R where
-						consecutive chords meet, the ring at 0.390 R where they cross closest
-						to the centre. Nothing is chosen by eye.
+						each joined to the sixth from it; the {'{16/6}'} star polygon that
+						follows then supplies its own measurements — the petal valleys at
+						0.689 R where consecutive chords meet, the ring at 0.390 R where
+						they cross closest to the centre. Nothing is chosen by eye.
 					</p>
 					<p>
-						Patterns built on that kind of scaffolding are <a
-							href={`${wiki}/Girih`}
-							target="_blank"
-							rel="noopener">girih</a
-						>, the interlaced strapwork behind much of <a
+						Patterns built on that kind of scaffolding are{' '}
+						<a href={`${wiki}/Girih`} target="_blank" rel="noopener">
+							girih
+						</a>
+						, the interlaced strapwork behind much of{' '}
+						<a
 							href={`${wiki}/Islamic_geometric_patterns`}
 							target="_blank"
-							rel="noopener">Islamic geometric ornament</a
-						>; cut from glazed terracotta and set piece by hand-chiselled piece,
-						the same figures become <a
-							href={`${wiki}/Zellij`}
-							target="_blank"
-							rel="noopener">zellij</a
-						>, the mosaic of Morocco and al-Andalus this page is named for. What
+							rel="noopener"
+						>
+							Islamic geometric ornament
+						</a>
+						; cut from glazed terracotta and set piece by hand-chiselled piece,
+						the same figures become{' '}
+						<a href={`${wiki}/Zellij`} target="_blank" rel="noopener">
+							zellij
+						</a>
+						, the mosaic of Morocco and al-Andalus this page is named for. What
 						craftsmen carried between sites was the construction rather than the
-						finished design: the <a
+						finished design: the{' '}
+						<a
 							href={`${wiki}/Topkap%C4%B1_Scroll`}
 							target="_blank"
-							rel="noopener">Topkapı Scroll</a
-						>, 114 patterns from the Timurid workshops, is the one pattern-book of
-						its kind to survive. The eight-pointed star this rosette closes on is
-						the khatam — two squares laid across each other, the octagram the Qur’an
-						uses in its margins as the <a
-							href={`${wiki}/Rub_el_Hizb`}
-							target="_blank"
-							rel="noopener">Rub el Hizb</a
-						>.
+							rel="noopener"
+						>
+							Topkapı Scroll
+						</a>
+						, 114 patterns from the Timurid workshops, is the one pattern-book
+						of its kind to survive. The eight-pointed star this rosette closes
+						on is the khatam — two squares laid across each other, the octagram
+						the Qur’an uses in its margins as the{' '}
+						<a href={`${wiki}/Rub_el_Hizb`} target="_blank" rel="noopener">
+							Rub el Hizb
+						</a>
+						.
 					</p>
 				</div>
 			</section>
@@ -1018,31 +1062,33 @@ const wiki = 'https://en.wikipedia.org/wiki'
 				return
 			}
 
-			built = buildLayers(FIGURE / 2, FIGURE / 2, FIGURE * 0.42).map((layer) => {
-				const group = document.createElementNS(SVG, 'g')
-				const nodes = layer.strokes.map((stroke) => {
-					const path = document.createElementNS(SVG, 'path')
-					path.setAttribute('d', stroke.d)
+			built = buildLayers(FIGURE / 2, FIGURE / 2, FIGURE * 0.42).map(
+				(layer) => {
+					const group = document.createElementNS(SVG, 'g')
+					const nodes = layer.strokes.map((stroke) => {
+						const path = document.createElementNS(SVG, 'path')
+						path.setAttribute('d', stroke.d)
 
-					if (layer.kind === 'draw') {
-						/* Normalised, so one dash and one offset cover the whole line */
-						path.setAttribute('pathLength', '1')
-						path.setAttribute('stroke-dasharray', '1')
-						path.setAttribute('stroke-dashoffset', '1')
-					} else {
-						path.setAttribute('stroke-opacity', '0')
-					}
+						if (layer.kind === 'draw') {
+							/* Normalised, so one dash and one offset cover the whole line */
+							path.setAttribute('pathLength', '1')
+							path.setAttribute('stroke-dasharray', '1')
+							path.setAttribute('stroke-dashoffset', '1')
+						} else {
+							path.setAttribute('stroke-opacity', '0')
+						}
 
-					group.append(path)
+						group.append(path)
 
-					return {path, from: stroke.from, span: stroke.span, last: 0}
-				})
+						return {path, from: stroke.from, span: stroke.span, last: 0}
+					})
 
-				group.setAttribute('opacity', '0')
-				host.append(group)
+					group.setAttribute('opacity', '0')
+					host.append(group)
 
-				return {...layer, group, nodes, last: 0}
-			})
+					return {...layer, group, nodes, last: 0}
+				},
+			)
 		}
 
 		function say(index: number) {
@@ -1276,7 +1322,9 @@ const wiki = 'https://en.wikipedia.org/wiki'
 	const sheet = root?.querySelector<HTMLElement>('.zj-obs-sheet')
 	const live = root?.querySelector<HTMLElement>('[data-zj-obs-live]')
 	const glyph = root?.querySelector<SVGSVGElement>('[data-zj-obs-glyph]')
-	const glyphLit = root?.querySelector<SVGPathElement>('[data-zj-obs-glyph-lit]')
+	const glyphLit = root?.querySelector<SVGPathElement>(
+		'[data-zj-obs-glyph-lit]',
+	)
 	const phrase = root?.querySelector<HTMLElement>('[data-zj-obs-phase]')
 	const disc = root?.querySelector<SVGPathElement>('[data-zj-obs-disc]')
 	const glaze = root?.querySelector<SVGElement>('[data-zj-obs-glaze]')
@@ -1287,7 +1335,9 @@ const wiki = 'https://en.wikipedia.org/wiki'
 	const host = root?.querySelector<SVGSVGElement>('[data-zj-obs-figure]')
 	const caption = root?.querySelector<HTMLElement>('[data-zj-obs-stage]')
 	const hold = root?.querySelector<HTMLButtonElement>('[data-zj-obs-pause]')
-	const switcher = root?.querySelector<HTMLButtonElement>('[data-zj-obs-switch]')
+	const switcher = root?.querySelector<HTMLButtonElement>(
+		'[data-zj-obs-switch]',
+	)
 	const close = root?.querySelector<HTMLButtonElement>('[data-zj-obs-close]')
 
 	/*

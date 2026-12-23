@@ -27,9 +27,13 @@ const formattedDate = date.toLocaleDateString('en-GB', {
 
 <figure class="zj-tweet">
 	<figcaption class="zj-tweet-by">
-		<a class="zj-tweet-plain" href={`https://x.com/${handle}`} {...external}>{name}</a>
+		<a class="zj-tweet-plain" href={`https://x.com/${handle}`} {...external}>
+			{name}
+		</a>
 		<span>@{handle}</span>
-		<a href={url} {...external}><time datetime={date.toISOString().slice(0, 10)}>{formattedDate}</time></a>
+		<a href={url} {...external}>
+			<time datetime={date.toISOString().slice(0, 10)}>{formattedDate}</time>
+		</a>
 	</figcaption>
 	<div class="zj-tweet-rule">
 		<a class="zj-tweet-plain" href={url} {...external} aria-label="View on X">
@@ -45,9 +49,17 @@ const formattedDate = date.toLocaleDateString('en-GB', {
 		{text.length > 0 && (
 			<blockquote lang={lang} dir={dir}>
 				{text.map((runs) => (
-					<p>{runs.map((run) =>
-						typeof run === 'string' ? run : <a href={run.url} {...external}>{run.text}</a>,
-					)}</p>
+					<p>
+						{runs.map((run) =>
+							typeof run === 'string' ? (
+								run
+							) : (
+								<a href={run.url} {...external}>
+									{run.text}
+								</a>
+							),
+						)}
+					</p>
 				))}
 			</blockquote>
 		)}
@@ -58,16 +70,36 @@ const formattedDate = date.toLocaleDateString('en-GB', {
 				style={`--ratio: ${media[0].src.width / media[0].src.height}`}
 			>
 				{media.map(({src, alt, video}) => {
-					const still = <img src={src.src} width={src.width} height={src.height} alt={alt} loading="lazy" />
+					const still = (
+						<img
+							src={src.src}
+							width={src.width}
+							height={src.height}
+							alt={alt}
+							loading="lazy"
+						/>
+					)
 					return video ? (
-						<a class="zj-tweet-plain zj-tweet-video" href={url} {...external} aria-label={`Watch on X: ${alt}`}>
+						<a
+							class="zj-tweet-plain zj-tweet-video"
+							href={url}
+							{...external}
+							aria-label={`Watch on X: ${alt}`}
+						>
 							{still}
-							<svg width="72" height="72" viewBox="0 0 24 24" aria-hidden="true">
+							<svg
+								width="72"
+								height="72"
+								viewBox="0 0 24 24"
+								aria-hidden="true"
+							>
 								<polygon points={starPoints(12, 12, 11)} />
 								<path d="M10 8.2v7.6l6-3.8z" />
 							</svg>
 						</a>
-					) : still
+					) : (
+						still
+					)
 				})}
 			</div>
 		)}

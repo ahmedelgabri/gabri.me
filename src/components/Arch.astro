@@ -38,11 +38,11 @@ const {caption, paths} = defaultArch
 		<path class="zj-arch-outer" d={paths.outer} pathLength="1" />
 	</svg>
 	<span class="zj-arch-caption">
-		{caption.pre}<a
-			href={caption.href}
-			target="_blank"
-			rel="noreferrer noopener"
-		>{caption.linkText}</a>{caption.post}
+		{caption.pre}
+		<a href={caption.href} target="_blank" rel="noreferrer noopener">
+			{caption.linkText}
+		</a>
+		{caption.post}
 	</span>
 	<script is:inline define:vars={{archVariants, ARCH_WIDTH}}>
 		/*

@@ -25,7 +25,10 @@ const jsonLd = homepageGraph({
 		<p class="zj-lead">{summary}</p>
 		<p class="zj-lead">
 			{role.title} at{' '}
-			<a target="_blank" rel="noreferrer noopener" href={role.companyUrl}>{role.company}</a>, {role.location}.
+			<a target="_blank" rel="noreferrer noopener" href={role.companyUrl}>
+				{role.company}
+			</a>
+			, {role.location}.
 		</p>
 		<ul class="zj-social">
 			{Object.entries(social).map(([site, entry]) => (
@@ -41,13 +44,19 @@ const jsonLd = homepageGraph({
 	<StarDivider />
 
 	<section class="zj-section" aria-labelledby="projects">
-		<h2 class="zj-section-title" id="projects">Projects</h2>
+		<h2 class="zj-section-title" id="projects">
+			Projects
+		</h2>
 		<ul class="zj-entries">
 			{projects.map((project) => (
 				<li class="zj-entry">
-					<span class="zj-entry-star" aria-hidden="true"><Star size={10} /></span>
+					<span class="zj-entry-star" aria-hidden="true">
+						<Star size={10} />
+					</span>
 					<span class="zj-entry-title">
-						<a href={project.url} target="_blank" rel="noreferrer noopener">{project.name}</a>
+						<a href={project.url} target="_blank" rel="noreferrer noopener">
+							{project.name}
+						</a>
 					</span>
 					<p class="zj-entry-desc">{project.description}</p>
 				</li>
@@ -58,16 +67,24 @@ const jsonLd = homepageGraph({
 	<StarDivider />
 
 	<section class="zj-section" aria-labelledby="blog">
-		<h2 class="zj-section-title" id="blog">Blog</h2>
+		<h2 class="zj-section-title" id="blog">
+			Blog
+		</h2>
 		<ul class="zj-entries">
 			{posts.map((post) => (
 				<li class="zj-entry zj-entry-dated">
-					<span class="zj-entry-star" aria-hidden="true"><Star size={10} /></span>
-					<time class="zj-entry-date" datetime={post.date}>{post.formattedDate}</time>
+					<span class="zj-entry-star" aria-hidden="true">
+						<Star size={10} />
+					</span>
+					<time class="zj-entry-date" datetime={post.date}>
+						{post.formattedDate}
+					</time>
 					<span class="zj-entry-title">
 						{post.source ? (
 							<>
-								<a href={post.url} target="_blank" rel="noreferrer noopener">{post.title}</a>
+								<a href={post.url} target="_blank" rel="noreferrer noopener">
+									{post.title}
+								</a>
 								<span class="zj-entry-extra">{` (${post.source})`}</span>
 							</>
 						) : (
@@ -82,17 +99,29 @@ const jsonLd = homepageGraph({
 	<StarDivider />
 
 	<section class="zj-section" aria-labelledby="talks">
-		<h2 class="zj-section-title" id="talks">Talks &amp; Interviews</h2>
+		<h2 class="zj-section-title" id="talks">
+			Talks &amp; Interviews
+		</h2>
 		<ul class="zj-entries">
 			{talks.map((item) => (
 				<li class="zj-entry zj-entry-dated">
-					<span class="zj-entry-star" aria-hidden="true"><Star size={10} /></span>
-					<time class="zj-entry-date" datetime={item.date}>{item.formattedDate}</time>
+					<span class="zj-entry-star" aria-hidden="true">
+						<Star size={10} />
+					</span>
+					<time class="zj-entry-date" datetime={item.date}>
+						{item.formattedDate}
+					</time>
 					<span class="zj-entry-title">
-						<a href={item.url} target="_blank" rel="noreferrer noopener">{item.title}</a>
+						<a href={item.url} target="_blank" rel="noreferrer noopener">
+							{item.title}
+						</a>
 						{item.slides && (
 							<span class="zj-entry-extra">
-								{' ('}<a href={item.slides} target="_blank" rel="noreferrer noopener">slides</a>{')'}
+								{' ('}
+								<a href={item.slides} target="_blank" rel="noreferrer noopener">
+									slides
+								</a>
+								{')'}
 							</span>
 						)}
 					</span>

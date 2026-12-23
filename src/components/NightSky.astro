@@ -239,9 +239,15 @@
 		})
 
 		const joints = SHOT_JOINTS + 1
-		const trailPosition = new Float32BufferAttribute(new Float32Array(joints * 3), 3)
+		const trailPosition = new Float32BufferAttribute(
+			new Float32Array(joints * 3),
+			3,
+		)
 		/* Four floats a vertex: the tail fades on its own alpha, not on the ground */
-		const trailColour = new Float32BufferAttribute(new Float32Array(joints * 4), 4)
+		const trailColour = new Float32BufferAttribute(
+			new Float32Array(joints * 4),
+			4,
+		)
 		const trail = new BufferGeometry()
 		trail.setAttribute('position', trailPosition)
 		trail.setAttribute('color', trailColour)

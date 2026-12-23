@@ -120,7 +120,9 @@ const year = new Date().getFullYear()
 				content={modifiedTime.toISOString()}
 			/>
 		)}
-		{ogType === 'article' && <meta property="article:author" content={author} />}
+		{ogType === 'article' && (
+			<meta property="article:author" content={author} />
+		)}
 
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
@@ -156,10 +158,16 @@ const year = new Date().getFullYear()
 		/>
 
 		<!-- Social links -->
-		{Object.entries(social).map(([, {url}]) => <link href={url} rel="me" />)}
+		{Object.entries(social).map(([, {url}]) => (
+			<link href={url} rel="me" />
+		))}
 
 		{jsonLd && (
-			<script is:inline type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
+			<script
+				is:inline
+				type="application/ld+json"
+				set:html={serializeJsonLd(jsonLd)}
+			/>
 		)}
 
 		<script is:inline>
@@ -249,16 +257,16 @@ const year = new Date().getFullYear()
 			<Observatory />
 
 			<header class:list={['zj-masthead', {'zj-masthead-compact': !hero}]}>
-				{
-					hero ? (
-						<h1 class="zj-name">Ahmed El Gabri</h1>
-					) : (
-						<p class="zj-name">
-							<a href="/">Ahmed El Gabri</a>
-						</p>
-					)
-				}
-				<p class="zj-name-ar" lang="ar" dir="rtl">أحمد الجابري</p>
+				{hero ? (
+					<h1 class="zj-name">Ahmed El Gabri</h1>
+				) : (
+					<p class="zj-name">
+						<a href="/">Ahmed El Gabri</a>
+					</p>
+				)}
+				<p class="zj-name-ar" lang="ar" dir="rtl">
+					أحمد الجابري
+				</p>
 				{hero && <p class="zj-role">{siteMeta.title}</p>}
 				<div class="zj-frieze-band">
 					<GirihFrieze />

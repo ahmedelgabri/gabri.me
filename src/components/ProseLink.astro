@@ -15,4 +15,6 @@ const externalAttrs: HTMLAttributes<'a'> = isExternal
 	: {}
 ---
 
-<a href={href} {...externalAttrs} {...rest}><slot /></a>
+<a href={href} {...externalAttrs} {...rest}>
+	<slot />
+</a>
