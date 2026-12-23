@@ -1,6 +1,7 @@
 import {format} from 'date-fns'
 import siteMeta from '../config/siteMeta'
 import {role, summary} from './homepage'
+import {tweetTag, type Tweet} from './tweet'
 import type {BlogIndexItem, Project, TalkItem} from './content'
 
 interface MarkdownPost {
@@ -14,6 +15,8 @@ interface MarkdownPost {
 
 interface MarkdownBodyOptions {
 	assets?: Record<string, string>
+	/** Saved tweets by id */
+	tweets?: Record<string, Tweet>
 }
 
 const fencePattern = /^\s*(`{3,}|~{3,})/
@@ -25,10 +28,29 @@ const contactLabels: Record<string, string> = {
 	email: 'Email',
 }
 
+function tweetToMarkdown(tweet: Tweet): string {
+	const {name, handle, date, url, text, media} = tweet
+	const paragraphs = [
+		...text.map((runs) =>
+			runs
+				.map((run) =>
+					typeof run === 'string' ? run : `[${run.text}](${run.url})`,
+				)
+				.join(''),
+		),
+		...media.map(
+			({src, alt}) => `![${alt}](${new URL(src.src, siteMeta.siteUrl).href})`,
+		),
+		`— [${name} (@${handle}) on X](${url}), ${date.toISOString().slice(0, 10)}`,
+	]
+
+	return paragraphs.join('\n\n').replace(/^/gm, '> ').replace(/ +$/gm, '')
+}
+
 /** Removes MDX-only imports and converts the components used by posts into Markdown. */
 export function mdxBodyToMarkdown(
 	body: string,
-	{assets = {}}: MarkdownBodyOptions = {},
+	{assets = {}, tweets = {}}: MarkdownBodyOptions = {},
 ): string {
 	const output: string[] = []
 	let fence: string | null = null
@@ -55,10 +77,13 @@ export function mdxBodyToMarkdown(
 			continue
 		}
 
-		const tweet = line.match(/^\s*<Tweet\s+id=["'](\d+)["']\s*\/>\s*$/)
-		if (tweet) {
-			const url = `https://x.com/i/status/${tweet[1]}`
-			output.push(`[View this post on X](${url})`)
+		const tweetId = line.match(tweetTag)?.[1]
+		if (tweetId) {
+			output.push(
+				tweets[tweetId]
+					? tweetToMarkdown(tweets[tweetId])
+					: `[View this post on X](https://x.com/i/status/${tweetId})`,
+			)
 			continue
 		}
 

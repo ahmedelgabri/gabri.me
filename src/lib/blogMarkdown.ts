@@ -1,4 +1,4 @@
-import type {CollectionEntry} from 'astro:content'
+import {getCollection, type CollectionEntry} from 'astro:content'
 import logoLight from '../assets/logo-light.svg'
 import siteMeta from '../config/siteMeta'
 import type {LlmsPost} from './markdown'
@@ -13,9 +13,11 @@ const assets = {
 }
 
 /** Everything the Markdown exports need from a blog entry. */
-export function blogEntryToMarkdownPost(
+export async function blogEntryToMarkdownPost(
 	entry: CollectionEntry<'blog'>,
-): LlmsPost {
+): Promise<LlmsPost> {
+	const tweets = await getCollection('tweets')
+
 	return {
 		title: entry.data.title,
 		date: entry.data.date,
@@ -24,5 +26,8 @@ export function blogEntryToMarkdownPost(
 		body: entry.body ?? '',
 		slug: entry.id.replace(/\/post$/, ''),
 		assets,
+		tweets: Object.fromEntries(
+			tweets.map(({id, data}: CollectionEntry<'tweets'>) => [id, data]),
+		),
 	}
 }

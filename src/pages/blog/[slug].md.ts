@@ -14,7 +14,7 @@ export const GET: APIRoute = async ({params}) => {
 		return new Response('Not found', {status: 404})
 	}
 
-	const post = blogEntryToMarkdownPost(entry)
+	const post = await blogEntryToMarkdownPost(entry)
 	const markdown = generateBlogPostMarkdown(post, post)
 
 	return markdownResponse(

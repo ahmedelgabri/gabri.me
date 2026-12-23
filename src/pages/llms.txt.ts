@@ -14,9 +14,10 @@ export const GET: APIRoute = async () => {
 		await getTalks(),
 		await getProjects(),
 	)
-	const posts = (await getAllBlogEntries())
-		.map(blogEntryToMarkdownPost)
-		.sort((a, b) => b.date.getTime() - a.date.getTime())
+	const entries = await getAllBlogEntries()
+	const posts = (await Promise.all(entries.map(blogEntryToMarkdownPost))).sort(
+		(a, b) => b.date.getTime() - a.date.getTime(),
+	)
 
 	return new Response(generateLlmsTxt(homepage, posts), {
 		headers: {

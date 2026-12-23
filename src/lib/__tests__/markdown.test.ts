@@ -9,7 +9,7 @@ import {
 
 describe('mdxBodyToMarkdown', () => {
 	it('removes MDX imports without changing imports inside code fences', () => {
-		const body = `import Tweet from 'astro-tweet'
+		const body = `import Chart from './Chart.astro'
 
 Text.
 
@@ -28,10 +28,47 @@ import thing from 'package'
 		)
 	})
 
-	it('turns Tweet components into links', () => {
+	it('turns a Tweet that is not saved into a link', () => {
 		expect(mdxBodyToMarkdown('<Tweet id="123456" />')).toBe(
 			'[View this post on X](https://x.com/i/status/123456)',
 		)
+	})
+
+	it('quotes a saved Tweet in full', () => {
+		const tweet = {
+			url: 'https://x.com/someone/status/123456',
+			name: 'Some One',
+			handle: 'someone',
+			date: new Date('2018-02-17'),
+			lang: 'en',
+			dir: 'ltr' as const,
+			text: [
+				['See ', {text: 'this', url: 'https://example.com'}],
+				['Second paragraph.'],
+			],
+			media: [
+				{
+					src: {
+						src: '/_astro/photo.jpg',
+						width: 2,
+						height: 1,
+						format: 'jpg' as const,
+					},
+					alt: 'A photo',
+					video: false,
+				},
+			],
+		}
+
+		expect(
+			mdxBodyToMarkdown('<Tweet id="123456" />', {tweets: {123456: tweet}}),
+		).toBe(`> See [this](https://example.com)
+>
+> Second paragraph.
+>
+> ![A photo](https://gabri.me/_astro/photo.jpg)
+>
+> — [Some One (@someone) on X](https://x.com/someone/status/123456), 2018-02-17`)
 	})
 
 	it('normalizes React-only HTML attributes', () => {
