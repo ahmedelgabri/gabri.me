@@ -1,4 +1,4 @@
-import {format} from 'date-fns'
+import {format} from 'date-fns/format'
 import siteMeta from '../config/siteMeta'
 import {role, summary} from './homepage'
 import {tweetTag, type Tweet} from './tweet'

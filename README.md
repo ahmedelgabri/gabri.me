@@ -25,8 +25,9 @@ The arches, lattice construction, three.js layers, and theme observatory are doc
   `src/styles/reset.css`
 - **Graphics**: computed SVG throughout, and three.js for the night sky, the
   lattice pencil and the footer astrolabe
-- **Language**: TypeScript (strict mode)
-- **Testing**: Vitest with React Testing Library on happy-dom
+- **Language**: TypeScript (strict mode), checked with tsrs
+- **Testing**: Vitest in isolated Node threads, with React Testing Library and
+  happy-dom for DOM tests
 - **Tooling**: oxlint (type-aware) and oxfmt
 - **Environment**: Nix flakes
 - **Deployment**: Cloudflare Workers
@@ -43,7 +44,13 @@ nix develop
 
 That gives you Node, pnpm, actionlint, the Astro language server and Cloudflare's
 CLI, `cf`. Inside this repo `cf` runs the version pinned in `package.json`, the
-one CI deploys with.
+one CI deploys with. The shell caches compiled Node modules in
+`node_modules/.cache/node` unless you already set `NODE_COMPILE_CACHE`. CI
+uses `nix develop .#ci` without that cache.
+
+For local browser measurements, `nix develop .#perf` provides Node, pnpm and
+OpenSSL. It sets `PLAYWRIGHT_DRIVER` to the Playwright module path and
+`PLAYWRIGHT_BROWSERS_PATH` to the directory containing Chromium.
 
 ### Commands
 
@@ -72,9 +79,14 @@ pnpm lint
 # Format
 pnpm format
 
-# Type check
+# Generate Astro types and check .ts, .tsx and .astro files
 pnpm type-check
 ```
+
+`pnpm type-check` runs `astro sync` before tsrs. It uses
+`tsconfig.astro.json` to load `@astrojs/ts-content-mapper` for Astro files
+under `src/`. Run it after editing an Astro component or page. `pnpm lint`
+alone does not check template types.
 
 **Note**: This project uses `pnpm`, not `npm` or `yarn`.
 

@@ -4,6 +4,7 @@ import path from 'node:path'
 export default defineConfig({
 	test: {
 		globals: true,
+		pool: 'threads',
 		// A DOM costs more to start than most of these files take to run, so
 		// the ones that need it ask with `@vitest-environment happy-dom`.
 		environment: 'node',

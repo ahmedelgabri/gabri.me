@@ -27,6 +27,12 @@
         {
           devShells.ci = pkgs.mkShellNoCC { packages = toolchain; };
 
+          devShells.perf = pkgs.mkShellNoCC {
+            packages = toolchain ++ [ pkgs.openssl ];
+            PLAYWRIGHT_DRIVER = pkgs.playwright-driver;
+            PLAYWRIGHT_BROWSERS_PATH = pkgs.playwright-driver.browsers-chromium;
+          };
+
           devShells.default = pkgs.mkShell {
             name = "gabri.me";
             # Inside this repo `cf` hands over to the pinned pnpm
@@ -38,7 +44,10 @@
                 astro-language-server
                 cf
               ]);
-            shellHook = "";
+            # A fresh cache costs more than it saves on a one-off CI run.
+            shellHook = ''
+              export NODE_COMPILE_CACHE="''${NODE_COMPILE_CACHE:-$PWD/node_modules/.cache/node}"
+            '';
           };
         };
     };

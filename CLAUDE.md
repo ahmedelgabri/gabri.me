@@ -23,9 +23,15 @@ The development environment includes:
 - Node.js
 - pnpm (package manager)
 - actionlint (GitHub Actions linter)
+- Astro language server and Cloudflare CLI (`cf`)
 
 CI takes Node.js and pnpm from the same flake (`devShells.ci`), so change their
-versions there and nowhere else.
+versions there and nowhere else. Only the default shell sets `NODE_COMPILE_CACHE`
+to `node_modules/.cache/node` if it is not already set.
+
+For local browser measurements, use `nix develop .#perf`. It provides OpenSSL
+and sets `PLAYWRIGHT_DRIVER` and `PLAYWRIGHT_BROWSERS_PATH` for Playwright
+and Chromium.
 
 ## Package Management
 
@@ -66,7 +72,7 @@ pnpm test:run
 # Run linter (oxlint with type-aware rules)
 pnpm lint
 
-# Type check (.astro, .ts and .tsx; there is no separate tsc pass)
+# Generate Astro types, then check .astro, .ts and .tsx with tsrs
 pnpm type-check
 
 # Format code (oxfmt)
@@ -88,8 +94,9 @@ Before finishing, run all of these; each exits non-zero on failure:
 pnpm test:run && pnpm lint && pnpm format --check && pnpm type-check && pnpm build
 ```
 
-Only `pnpm type-check` covers `.astro` files, so run it after editing one. Tests
-run in Node by default; a file that needs a DOM starts with
+Run `pnpm type-check` after editing an `.astro` file. Oxlint does not use the
+Astro content mapper. Vitest runs files in isolated Node threads by default.
+A file that needs a DOM starts with
 `// @vitest-environment happy-dom`.
 
 ### Git Commands
@@ -179,7 +186,12 @@ light/dark images.
 
 ### TypeScript Configuration
 
-- Extends Astro's strict tsconfig
+- `tsconfig.json` extends Astro's strict config and is used by Oxlint.
+- `tsconfig.astro.json` extends it with `@astrojs/ts-content-mapper` for
+  `src/**/*.astro`. Keep the mapper out of the base config: Oxlint cannot
+  enable `--runExternalCode`.
+- `pnpm type-check` runs `astro sync` before tsrs so generated content types
+  exist on a clean checkout.
 - Path aliases:
   - `@/*` → project root
 - Strict mode enabled
@@ -231,6 +243,7 @@ All blog posts are statically generated at build time:
 - `docs/DESIGNS.md` - The design's own documentation
 - `src/lib/content.ts` - Content querying helper functions
 - `vitest.config.ts` - Vitest test configuration
+- `tsconfig.astro.json` - tsrs configuration for `pnpm type-check`
 - `flake.nix` - Development environment (flake-parts based)
 - `src/config/siteMeta.ts` - Site-wide metadata
 - `globals.d.ts` - Global TypeScript declarations
